@@ -1,0 +1,225 @@
+module Properties
+
+using Bijections
+using Unitful, UnitfulAstro
+
+particle_types = Bijection(Dict(:gas => 0, :dm => 1, :stars => 4, :bh => 5))
+
+mass = (h -> 1e10 / h.h0, u"Msun")
+pos = (h -> 1 / h.h0, u"kpc")
+vel = (h -> sqrt(h.z + 1), u"km/s")
+spin = (nothing, u"kpc*km/s")
+energy = (nothing, nothing) # check units
+density = (nothing, nothing) # check units
+numdensity = (nothing, nothing) # check units
+sfr = (nothing, nothing) # check units
+temp = (nothing, u"K")
+mag = (nothing, nothing) # check units
+
+particle_props = Bijection(
+    Dict(
+        :pos => "POS",
+        :vel => "VEL",
+        :id => "ID",
+        :mass => "MASS",
+        :u => "U",
+        :rho => "RHO",
+        :ne => "NE",
+        :nh => "NH",
+        :hsml => "HSML",
+        :sfr => "SFR",
+        :a_form => "AGE",
+        :hsms => "HSMS",
+        :acrs => "ACRS",
+        :bhma => "BHMA",
+        :bhmd => "BHMD",
+        :bhpc => "BHPC",
+        :acrb => "ACRB",
+        :pot => "POT",
+        :phid => "PHID",
+        :abvc => "ABVC",
+        :vrms => "VRMS",
+        :vblk => "VBLK",
+        :tngb => "TNGB",
+        :iM => "iM",
+        :zs => "Zs",
+        :cldx => "CLDX",
+        :hott => "HOTT",
+        :temp => "TEMP",
+        :deti => "DETI",
+    ),
+)
+
+particle_units = Dict(
+    :pos => pos,
+    :vel => vel,
+    :mass => mass,
+    :u => energy,
+    :rho => density,
+    :ne => numdensity,
+    :nh => numdensity,
+    :hsml => pos, # test if actually distance
+    :sfr => sfr,
+    :hsms => pos, # test if actually distance
+    :acrs => (nothing, nothing), # unclear units
+    :bhma => mass,
+    :bhmd => (nothing, nothing), # accretion rate?
+    :acrb => pos, # test if actually distance
+    :pot => (nothing, nothing), # Potential?
+    :phid => (nothing, nothing), # dPotential/dt?
+    :abvc => (nothing, nothing), # viscosity constant?
+    :vrms => vel,
+    :vblk => vel,
+    :iM => mass,
+    :hott => temp,
+    :temp => temp,
+    :deti => (nothing, nothing), # unclear units
+)
+
+halo_props = Bijection(
+    Dict(
+        :glen => "GLEN",
+        :goff => "GOFF",
+        :mtot => "MTOT",
+        :pos => "GPOS",
+        :mtop => "MTOP",
+        :rtop => "RTOP",
+        :mvir => "MVIR",
+        :rvir => "RVIR",
+        :mmea => "MMEA",
+        :rmea => "RMEA",
+        :m200 => "M200",
+        :r200 => "R200",
+        :mcri => "MCRI",
+        :rcri => "RCRI",
+        :m500 => "M500",
+        :r500 => "R500",
+        :m5cc => "M5CC",
+        :r5cc => "R5CC",
+        :m25k => "M25K",
+        :r25k => "R25K",
+        :mgas => "MGAS",
+        :mstr => "MSTR",
+        :tgas => "TGAS",
+        :lgas => "LGAS",
+        :ygas => "YGAS",
+        :ncon => "NCON",
+        :mcon => "MCON",
+        :nsub => "NSUB",
+        :fsub => "FSUB",
+    ),
+)
+
+bighalo_props = Bijection(Dict( #
+    :bgpo => "BGPO",
+    :bgma => "BGMA",
+    :bgra => "BGRA",
+))
+
+subhalo_props = Bijection(
+    Dict(
+        :slen => "SLEN",
+        :soff => "SOFF",
+        :ssub => "SSUB",
+        :msub => "MSUB",
+        :pos => "SPOS",
+        :svel => "SVEL",
+        :scm => "SCM",
+        :spin => "SPIN",
+        :dsub => "DSUB",
+        :vmax => "VMAX",
+        :rmax => "RMAX",
+        :rhms => "RHMS",
+        :shmr => "SHMR",
+        :reff => "REFF",
+        :mbid => "MBID",
+        :grnr => "GRNR",
+        :smst => "SMST",
+        :slum => "SLUM",
+        :slat => "SLAT",
+        :slob => "SLOB",
+        :dust => "DUST",
+        :sage => "SAGE",
+        :sz => "SZ",
+        :ssfr => "SSFR",
+        :sang => "SANG",
+    ),
+)
+
+subfind_units = Dict(
+    :mtot => mass,
+    :pos => pos,
+    :mtop => mass,
+    :rtop => pos,
+    :mvir => mass,
+    :rvir => pos,
+    :mmea => mass,
+    :rmea => pos,
+    :m200 => mass,
+    :r200 => pos,
+    :mcri => mass,
+    :rcri => pos,
+    :m500 => mass,
+    :r500 => pos,
+    :m5cc => mass,
+    :r5cc => pos,
+    :m25k => mass,
+    :r25k => pos,
+    :mgas => mass,
+    :mstr => mass,
+    :tgas => (nothing, nothing), # [KeV]?
+    :lgas => (1e44, u"erg/s"),
+    :mcon => mass,
+    :bgpo => pos,
+    :bgma => mass,
+    :bgra => pos,
+    :msub => mass,
+    :svel => (h -> 1 + h.z, u"km/s"),
+    :scm => pos,
+    :spin => spin, # test if actually spin
+    :dsub => (nothing, nothing), # velocity dispersion?
+    :vmax => vel,
+    :rmax => pos,
+    :rhms => pos,
+    :shmr => pos,
+    :reff => pos,
+    :mbid => mass,
+    :smst => mass, # test if actually mass
+    :slum => mag,
+    :slat => mag,
+    :slob => mag,
+    :dust => (nothing, nothing), # units unclear
+    :sage => (nothing, nothing), # expansion factor parameter
+    :ssfr => (nothing, u"Msun/yr"),
+    :sang => spin,
+)
+
+propexp = Dict(
+    :pos => 1,
+    :vel => 1,
+    :vrms => 1,
+    :vblk => 1,
+    :pos => 1,
+    :rtop => 1,
+    :rvir => 1,
+    :rmea => 1,
+    :r200 => 1,
+    :rcri => 1,
+    :r500 => 1,
+    :r5cc => 1,
+    :r25k => 1,
+    :bgpo => 1,
+    :bgra => 1,
+    :svel => 1,
+    :scm => 1,
+    :vmax => 1,
+    :rmax => 1,
+    :rhms => 1,
+    :shmr => 1,
+    :reff => 1,
+    :rho => -3,
+    :ne => -3,
+    :nh => -3,
+)
+
+end
