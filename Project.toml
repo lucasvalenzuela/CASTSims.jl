@@ -3,5 +3,15 @@ uuid = "e20c3b9b-3261-4137-b639-6371d8a53a45"
 authors = ["Lucas Valenzuela"]
 version = "0.1.0"
 
+[deps]
+Bijections = "e2ed5e7c-b2de-5872-ae92-c73ca462fb04"
+Formatting = "59287772-0a20-5a39-b81b-1366585eb4c0"
+GadgetIO = "826b50da-1eb7-48f3-bd4b-d2350582c309"
+GadgetReader = "4205221d-1450-4d3d-a9ef-d63f09db1551"
+Memoize = "c03570c3-d221-55d1-a50c-7939bbd78826"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
+UnitfulAstro = "6112ee07-acf9-5e0f-b108-d242c714bf9f"
+
 [compat]
 julia = "1.7"
