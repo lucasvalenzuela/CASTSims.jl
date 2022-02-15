@@ -4,6 +4,8 @@ using Bijections
 using Unitful, UnitfulAstro
 
 particle_types = Bijection(Dict(:gas => 0, :dm => 1, :stars => 4, :bh => 5))
+particle_zoom_types = Bijection(Dict(:gas => 0, :dm => 1, :bound1 => 2, :bound2 => 3, :stars => 4, :bh => 5))
+# particle_galaxy_types = Bijection(Dict(:gas => 0, :dm => 1, :bulge => 2, :disk => 3, :stars => 4, :bh => 5))
 
 mass = (h -> 1e10 / h.h0, u"Msun")
 pos = (h -> 1 / h.h0, u"kpc")

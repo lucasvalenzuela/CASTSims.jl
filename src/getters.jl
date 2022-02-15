@@ -26,7 +26,7 @@ end
         box.name,
         true,
         true,
-        copy(P.particle_types) |> Bijection,
+        copy(P.particle_zoom_types) |> Bijection,
         copy(P.particle_props) |> Bijection,
         copy(P.particle_units),
         copy(P.halo_props) |> Bijection,
