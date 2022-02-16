@@ -4,7 +4,7 @@ CurrentModule = CASTSims
 
 # CASTSims
 
-Documentation for [CASTSims](https://gitlab.lrz.de/juliacosmosims/CASTSims.jl).
+Documentation for [CASTSims](https://gitlab.com/juliacosmosims/CASTSims.jl).
 
 ```@index
 ```
