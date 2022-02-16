@@ -69,7 +69,10 @@ end
 """
     get_box1_versions()
 
-Return a vector of Box1 (mr) parameters, which can be passed to [`Box1`](@ref).
+Returns a vector of Box1 (mr) parameters, which can be passed to [`Box1`](@ref).
+
+The parameters are NamedTuples with the fields `Ωm`, `Ωb`, `σ8`, `h`, and as last field a
+postfix for the filename. The available parameter values can be obtained with [`get_box1_versions`](@ref).
 """
 function get_box1_versions()
     path = joinpath(get_magneticum_dir(), "Box1a")

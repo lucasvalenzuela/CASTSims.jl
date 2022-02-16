@@ -40,24 +40,37 @@ end
 """
     get_box(box::GadgetBoxParams) -> GadgetSimulation
 
-Return the simulation box from the parameters.
+Returns the simulation box from the parameters.
+
+This is not exported.
 """
 @memoize function get_box(box::GadgetBoxParams)
     return GadgetSimulation(get_config(box), box.dir)
 end
 
 """
-    CosmoBox([name="Generic Cosmo Box",] dir) 
+    CosmoBox([name="Generic Cosmo Box",] dir) -> GadgetSimulation
 
-Return a periodic cosmological simulation with the given `name` at the directory `dir`.
+Returns a periodic cosmological simulation with the given `name` at the directory `dir`.
+
+The simulation object is created with the following default properties:
+- `name`: passed name to this function
+- `isperiodic=true`
+- `iszoom=false`
+- `snapshot_manager`: the default one defined by [`GadgetReader.jl`](https://gitlab.com/juliacosmosims/GadgetReader.jl/-/blob/main/src/snapshotmanager.jl) is used
+- The other configuration parameters are the ones defined in [`properties.jl`](https://gitlab.com/juliacosmosims/CASTSims.jl/-/blob/main/src/properties.jl).
 """
 @memoize CosmoBox(name, dir) = get_box(CosmoBoxParams(name, dir))
 CosmoBox(dir) = CosmoBox("Generic Cosmo Box", dir)
 
 """
-    ZoomBox([name="Generic Zoom Box",] dir) 
+    ZoomBox([name="Generic Zoom Box",] dir) -> GadgetSimulation
 
-Return a periodic cosmological zoom simulation with the given `name` at the directory `dir`.
+Returns a periodic cosmological zoom simulation with the given `name` at the directory `dir`.
+
+The properties are the same as for [`CosmoBox`](@ref), except that `iszoom=true`. This is necessary for proper
+usage with the Peano-Hilbert keys, which are shifted relative to the box corners by half the box length in all
+three directions.
 """
 @memoize ZoomBox(name, dir) = get_box(ZoomBoxParams(name, dir))
 ZoomBox(dir) = ZoomBox("Generic Zoom Box", dir)
@@ -65,7 +78,7 @@ ZoomBox(dir) = ZoomBox("Generic Zoom Box", dir)
 """
     Box0(res=:mr, type=:bao)
 
-Return Box0.
+Returns Box0.
 """
 @memoize Box0(res=:mr, type=:bao) = get_box(box0_params(res, type))
 
@@ -73,7 +86,7 @@ Return Box0.
     Box1(res=:mr, type=:bao)
     Box1(vals::NamedTuple)
 
-Return Box1.
+Returns Box1.
 
 For the second method, `vals` needs to have the following fields: `Ωm`, `Ωb`, `σ8`, `h`, and as last field a
 postfix for the filename. The available parameter values can be obtained with [`get_box1_versions`](@ref).
@@ -85,27 +98,27 @@ This loads the cosmological test boxes of Box1 (mr).
 """
     Box2(res=:hr, type=:bao)
 
-Return Box2.
+Returns Box2.
 """
 @memoize Box2(res=:hr, type=:bao) = get_box(box2_params(res, type))
 
 """
     Box2b(res=:hr, type=:bao)
 
-Return Box2b.
+Returns Box2b.
 """
 @memoize Box2b(res=:hr, type=:bao) = get_box(box2b_params(res, type))
 
 """
     Box3(res=:hr, type=:bao)
 
-Return Box3.
+Returns Box3.
 """
 @memoize Box3(res=:hr, type=:bao) = get_box(box3_params(res, type))
 
 """
     Box4(res=:uhr, type=:bao)
 
-Return Box4.
+Returns Box4.
 """
 @memoize Box4(res=:uhr, type=:bao) = get_box(box4_params(res, type))
