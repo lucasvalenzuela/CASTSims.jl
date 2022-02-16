@@ -57,8 +57,12 @@ The simulation object is created with the following default properties:
 - `name`: passed name to this function
 - `isperiodic=true`
 - `iszoom=false`
-- `snapshot_manager`: the default one defined by [`GadgetReader.jl`](https://gitlab.com/juliacosmosims/GadgetReader.jl/-/blob/main/src/snapshotmanager.jl) is used
-- The other configuration parameters are the ones defined in [`properties.jl`](https://gitlab.com/juliacosmosims/CASTSims.jl/-/blob/main/src/properties.jl).
+- `snapshot_manager`: the default one defined by
+  [`GadgetReader.jl`](https://gitlab.com/juliacosmosims/GadgetReader.jl/-/blob/main/src/snapshotmanager.jl)
+  is used
+- The other configuration parameters are the ones defined in
+  [`properties.jl`](https://gitlab.com/juliacosmosims/CASTSims.jl/-/blob/main/src/properties.jl). Any of the
+  defined Dicts or Bijections can be modified after loading the box.
 """
 @memoize CosmoBox(name, dir) = get_box(CosmoBoxParams(name, dir))
 CosmoBox(dir) = CosmoBox("Generic Cosmo Box", dir)
