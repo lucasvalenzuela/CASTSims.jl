@@ -1,4 +1,7 @@
-_snapshot_manager = GadgetReader.DefaultSnapshotManager.snapshot_manager
+const _snapshot_manager = GadgetReader.DefaultSnapshotManager.snapshot_manager
+function _mergertree_manager()
+    GadgetReader.DefaultMergerTreeManager.mergertree_manager(copy(P.tree_props), copy(P.tree_units))
+end
 
 """
     get_config(box::GadgetBoxParams) -> GadgetReaderConfig
@@ -18,6 +21,7 @@ Return a configuration object from the parameters.
         copy(P.subfind_units),
         copy(P.propexp),
         _snapshot_manager,
+        _mergertree_manager(),
     )
 end
 
@@ -34,6 +38,7 @@ end
         copy(P.subfind_units),
         copy(P.propexp),
         _snapshot_manager,
+        _mergertree_manager(),
     )
 end
 

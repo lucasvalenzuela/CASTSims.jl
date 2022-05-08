@@ -125,7 +125,7 @@ subhalo_props = Bijection(
         :ssub => "SSUB",
         :msub => "MSUB",
         :pos => "SPOS",
-        :svel => "SVEL",
+        :vel => "SVEL",
         :scm => "SCM",
         :spin => "SPIN",
         :dsub => "DSUB",
@@ -176,7 +176,7 @@ subfind_units = Dict(
     :bgma => mass,
     :bgra => pos,
     :msub => mass,
-    :svel => (h -> 1 + h.z, u"km/s"),
+    :vel => (h -> 1 + h.z, u"km/s"),
     :scm => pos,
     :spin => spin, # test if actually spin
     :dsub => (nothing, nothing), # velocity dispersion?
@@ -196,6 +196,33 @@ subfind_units = Dict(
     :sang => spin,
 )
 
+tree_props = Dict( #
+    :m200 => :m_mean200, # ask if correct
+    :mmea => :m_mean200, # ask if correct
+    :mcri => :m_crit200, # ask if correct
+    :mtop => :m_tophat, # ask if correct
+    :mvir => :m_tophat, # ask if correct
+    :dsub => :veldisp, # ask if correct
+    :mbid => :most_bound_id,
+    :rhms => :subhalf_mass, # ask if correct
+    :smst => :submasstab,
+)
+
+tree_units = Dict(
+    :m200 => mass,
+    :mmea => mass,
+    :mcri => mass,
+    :mtop => mass,
+    :mvir => mass,
+    :pos => pos,
+    :vel => vel,
+    :dsub => (nothing, nothing), # velocity dispersion?
+    :vmax => vel,
+    :spin => spin,
+    :rhms => mass,
+    :smst => mass,
+)
+
 propexp = Dict(
     :pos => 1,
     :vel => 1,
@@ -212,7 +239,7 @@ propexp = Dict(
     :r25k => 1,
     :bgpo => 1,
     :bgra => 1,
-    :svel => 1,
+    :vel => 1,
     :scm => 1,
     :vmax => 1,
     :rmax => 1,
