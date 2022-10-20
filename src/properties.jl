@@ -73,6 +73,7 @@ particle_units = Dict(
     :vrms => vel,
     :vblk => vel,
     :iM => mass,
+    :zs => mass,
     :hott => temp,
     :temp => temp,
     :deti => (nothing, nothing), # unclear units
