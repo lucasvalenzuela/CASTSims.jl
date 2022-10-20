@@ -138,6 +138,10 @@ function box4_params(res, type)
         elseif type === :dm
             return CosmoBoxParams("Box4 (uhr,dm)", joinpath(path, "uhr_dm"))
         end
+    elseif res === :hr && isusm()
+        if type === :bao
+            return CosmoBoxParams("Box4 (hr)", joinpath(path, "hr_kobayashi"))
+        end
     end
 
     @warn "This box is not available!"
