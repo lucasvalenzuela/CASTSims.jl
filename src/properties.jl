@@ -144,7 +144,7 @@ subhalo_props = Bijection(
         :dust => "DUST",
         :sage => "SAGE",
         :sz => "SZ",
-        :ssfr => "SSFR",
+        :sfr => "SSFR",
         :sang => "SANG",
     ),
 )
@@ -193,7 +193,7 @@ subfind_units = Dict(
     :slob => mag,
     :dust => (nothing, nothing), # units unclear
     :sage => (nothing, nothing), # expansion factor parameter
-    :ssfr => (nothing, u"Msun/yr"),
+    :sfr => (nothing, u"Msun/yr"),
     :sang => spin,
 )
 
