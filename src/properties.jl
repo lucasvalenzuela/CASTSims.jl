@@ -10,7 +10,7 @@ particle_zoom_types = Bijection(Dict(:gas => 0, :dm => 1, :bound1 => 2, :bound2 
 mass = (h -> 1e10 / h.h0, u"Msun")
 pos = (h -> 1 / h.h0, u"kpc")
 vel = (h -> sqrt(h.z + 1), u"km/s")
-spin = (nothing, u"kpc*km/s")
+spin = (nothing, u"kpc*km/s") # check units
 energy = (nothing, nothing) # check units
 density = (nothing, nothing) # check units
 numdensity = (nothing, nothing) # check units
