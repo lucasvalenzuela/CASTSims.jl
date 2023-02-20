@@ -1,14 +1,23 @@
-const _snapshot_manager = GadgetReader.DefaultSnapshotManager.snapshot_manager
 function _mergertree_manager()
     GadgetReader.DefaultMergerTreeManager.mergertree_manager(copy(P.tree_props), copy(P.tree_units))
 end
 
 """
-    get_config(box::GadgetBoxParams) -> GadgetReaderConfig
+    get_config(box::GadgetBoxParams; kwargs...) -> GadgetReaderConfig
 
 Return a configuration object from the parameters.
+
+# Keyword Arguments
+- `snapdirprefix="snapdir_"`: prefix for snapshot directories
+- `snapprefix="snap_"`: prefix for snapshot files
+- `subdirprefix="groups_"`: prefix for SubFind directories
+- `subprefix="sub_"`: prefix for SubFind files
+
+# Keyword Arguments for `ZoomBoxParams`
+- `centered_around_zero=true`: whether the coordinates are centered around the origin `[0, 0, 0]`. If `false`,
+  it is assumed that the origin is the lower leftmost corner of the box (as for non-zoom simulations)
 """
-@memoize function get_config(box::CosmoBoxParams)
+@memoize function get_config(box::CosmoBoxParams; kwargs...)
     GadgetReaderConfig(
         box.name,
         true,
@@ -20,16 +29,16 @@ Return a configuration object from the parameters.
         copy(P.subhalo_props) |> Bijection,
         copy(P.subfind_units),
         copy(P.propexp),
-        _snapshot_manager,
+        GadgetReader.DefaultSnapshotManager.get_snapshot_manager(; kwargs...),
         _mergertree_manager(),
     )
 end
 
-@memoize function get_config(box::ZoomBoxParams)
+@memoize function get_config(box::ZoomBoxParams; centered_around_zero=true, kwargs...)
     GadgetReaderConfig(
         box.name,
         true,
-        true,
+        centered_around_zero,
         copy(P.particle_zoom_types) |> Bijection,
         copy(P.particle_props) |> Bijection,
         copy(P.particle_units),
@@ -37,24 +46,26 @@ end
         copy(P.subhalo_props) |> Bijection,
         copy(P.subfind_units),
         copy(P.propexp),
-        _snapshot_manager,
+        GadgetReader.DefaultSnapshotManager.get_snapshot_manager(; kwargs...),
         _mergertree_manager(),
     )
 end
 
 """
-    get_box(box::GadgetBoxParams) -> GadgetSimulation
+    get_box(box::GadgetBoxParams; kwargs...) -> GadgetSimulation
 
 Returns the simulation box from the parameters.
 
+See [`get_config`](@ref) for the available keyword arguments.
+
 This is not exported.
 """
-@memoize function get_box(box::GadgetBoxParams)
-    return GadgetSimulation(get_config(box), box.dir)
+@memoize function get_box(box::GadgetBoxParams; kwargs...)
+    return GadgetSimulation(get_config(box; kwargs...), box.dir)
 end
 
 """
-    CosmoBox([name="Generic Cosmo Box",] dir) -> GadgetSimulation
+    CosmoBox([name="Generic Cosmo Box",] dir; kwargs...) -> GadgetSimulation
 
 Returns a periodic cosmological simulation with the given `name` at the directory `dir`.
 
@@ -68,21 +79,35 @@ The simulation object is created with the following default properties:
 - The other configuration parameters are the ones defined in
   [`properties.jl`](https://gitlab.com/juliacosmosims/CASTSims.jl/-/blob/main/src/properties.jl). Any of the
   defined Dicts or Bijections can be modified after loading the box.
+
+# Keyword Arguments
+- `snapdirprefix="snapdir_"`: prefix for snapshot directories
+- `snapprefix="snap_"`: prefix for snapshot files
+- `subdirprefix="groups_"`: prefix for SubFind directories
+- `subprefix="sub_"`: prefix for SubFind files
 """
-@memoize CosmoBox(name, dir) = get_box(CosmoBoxParams(name, dir))
-CosmoBox(dir) = CosmoBox("Generic Cosmo Box", dir)
+@memoize CosmoBox(name, dir; kwargs...) = get_box(CosmoBoxParams(name, dir); kwargs...)
+CosmoBox(dir; kwargs...) = CosmoBox("Generic Cosmo Box", dir; kwargs...)
 
 """
-    ZoomBox([name="Generic Zoom Box",] dir) -> GadgetSimulation
+    ZoomBox([name="Generic Zoom Box",] dir; kwargs...) -> GadgetSimulation
 
 Returns a periodic cosmological zoom simulation with the given `name` at the directory `dir`.
 
 The properties are the same as for [`CosmoBox`](@ref), except that `iszoom=true`. This is necessary for proper
 usage with the Peano-Hilbert keys, which are shifted relative to the box corners by half the box length in all
 three directions.
+
+# Keyword Arguments
+- `snapdirprefix="snapdir_"`: prefix for snapshot directories
+- `snapprefix="snap_"`: prefix for snapshot files
+- `subdirprefix="groups_"`: prefix for SubFind directories
+- `subprefix="sub_"`: prefix for SubFind files
+- `centered_around_zero=true`: whether the coordinates are centered around the origin `[0, 0, 0]`. If `false`,
+  it is assumed that the origin is the lower leftmost corner of the box (as for non-zoom simulations)
 """
-@memoize ZoomBox(name, dir) = get_box(ZoomBoxParams(name, dir))
-ZoomBox(dir) = ZoomBox("Generic Zoom Box", dir)
+@memoize ZoomBox(name, dir; kwargs...) = get_box(ZoomBoxParams(name, dir); kwargs...)
+ZoomBox(dir; kwargs...) = ZoomBox("Generic Zoom Box", dir; kwargs...)
 
 """
     Box0(res=:mr, type=:bao)
