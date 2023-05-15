@@ -120,12 +120,14 @@ function box3_params(res, type)
     if res === :hr
         if type === :bao
             return CosmoBoxParams("Box3 (hr)", joinpath(path, "hr_bao"))
+        elseif type === :lisa
+            return CosmoBoxParams("Box3 (hr,lisa)", joinpath(path, "hr_lisa"))
         elseif type === :dm
             return CosmoBoxParams("Box3 (hr,dm)", joinpath(path, "hr_dm"))
         end
     elseif res === :uhr
-        if type === :bao
-            return CosmoBoxParams("Box3 (uhr)", joinpath(path, "uhr_lisa"))
+        if type === :bao || type === :lisa
+            return CosmoBoxParams("Box3 (uhr,lisa)", joinpath(path, "uhr_lisa"))
         elseif type === :dm
         end
     end
