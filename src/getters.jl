@@ -147,6 +147,8 @@ Returns Box2b.
     Box3(res=:hr, type=:bao)
 
 Returns Box3.
+
+The `type` can also be `:lisa` for `res=:uhr` (the default for `:uhr`) and `res=:hr`.
 """
 @memoize Box3(res=:hr, type=:bao) = get_box(box3_params(res, type))
 
