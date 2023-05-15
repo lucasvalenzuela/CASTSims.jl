@@ -123,6 +123,11 @@ function box3_params(res, type)
         elseif type === :dm
             return CosmoBoxParams("Box3 (hr,dm)", joinpath(path, "hr_dm"))
         end
+    elseif res === :uhr
+        if type === :bao
+            return CosmoBoxParams("Box3 (uhr)", joinpath(path, "uhr_lisa"))
+        elseif type === :dm
+        end
     end
 
     @warn "This box is not available!"
