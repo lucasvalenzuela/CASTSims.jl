@@ -7,13 +7,28 @@ particle_types = Bijection(Dict(:gas => 0, :dm => 1, :stars => 4, :bh => 5))
 particle_zoom_types = Bijection(Dict(:gas => 0, :dm => 1, :bound1 => 2, :bound2 => 3, :stars => 4, :bh => 5))
 # particle_galaxy_types = Bijection(Dict(:gas => 0, :dm => 1, :bulge => 2, :disk => 3, :stars => 4, :bh => 5))
 
+function convert_numdensity(h)
+    xH = 0.76
+
+    # conversion n_pat -> n_electrons
+    n2ne = (xH + 0.5(1 - xH)) / (2xH + 0.75(1 - xH))
+
+    # mean molecular weight in hydrogen mass
+    μ = 4 / (5xH + 3) 
+
+    factor = n2ne / (μ * ustrip(u"Msun", u"mp"))
+
+    return 1e10 * h.h0^2 * factor * ustrip(u"cm^-3", 1u"kpc^-3")
+end
+
+# NOTE: conversions to comoving!
 mass = (h -> 1e10 / h.h0, u"Msun")
 pos = (h -> 1 / h.h0, u"kpc")
 vel = (h -> sqrt(h.z + 1), u"km/s")
 spin = (nothing, u"kpc*km/s") # check units
 energy = (nothing, nothing) # check units
-density = (nothing, nothing) # check units
-numdensity = (nothing, nothing) # check units
+density = (h -> 1e10 * h.h0^2, u"Msun/kpc^3")
+numdensity = (convert_numdensity, u"cm^-3")
 sfr = (nothing, nothing) # check units
 temp = (nothing, u"K")
 mag = (nothing, nothing) # check units
