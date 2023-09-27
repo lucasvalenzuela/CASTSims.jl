@@ -1,5 +1,5 @@
 function _mergertree_manager()
-    GadgetReader.DefaultMergerTreeManager.mergertree_manager(copy(P.tree_props), copy(P.tree_units))
+    GadgetReader.DefaultMergerTreeManager.mergertree_manager(copy(P.tree_config))
 end
 
 """
@@ -22,13 +22,10 @@ Return a configuration object from the parameters.
         box.name,
         true,
         false,
-        copy(P.particle_types) |> Bijection,
-        copy(P.particle_props) |> Bijection,
-        copy(P.particle_units),
-        copy(P.halo_props) |> Bijection,
-        copy(P.subhalo_props) |> Bijection,
-        copy(P.subfind_units),
-        copy(P.propexp),
+        copy(P.particle_types),
+        copy(P.particle_config),
+        copy(P.halo_config),
+        copy(P.subhalo_config),
         GadgetReader.DefaultSnapshotManager.get_snapshot_manager(; kwargs...),
         _mergertree_manager(),
     )
@@ -39,13 +36,10 @@ end
         box.name,
         true,
         centered_around_zero,
-        copy(P.particle_zoom_types) |> Bijection,
-        copy(P.particle_props) |> Bijection,
-        copy(P.particle_units),
-        copy(P.halo_props) |> Bijection,
-        copy(P.subhalo_props) |> Bijection,
-        copy(P.subfind_units),
-        copy(P.propexp),
+        copy(P.particle_zoom_types),
+        copy(P.particle_config),
+        copy(P.halo_config),
+        copy(P.subhalo_config),
         GadgetReader.DefaultSnapshotManager.get_snapshot_manager(; kwargs...),
         _mergertree_manager(),
     )
@@ -78,7 +72,7 @@ The simulation object is created with the following default properties:
   is used
 - The other configuration parameters are the ones defined in
   [`properties.jl`](https://gitlab.com/juliacosmosims/CASTSims.jl/-/blob/main/src/properties.jl). Any of the
-  defined Dicts or Bijections can be modified after loading the box.
+  defined Dicts or configuration objects can be modified after loading the box.
 
 # Keyword Arguments
 - `snapdirprefix="snapdir_"`: prefix for snapshot directories

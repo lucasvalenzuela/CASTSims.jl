@@ -1,6 +1,5 @@
 module CASTSims
 
-using Bijections
 using Formatting
 using GadgetReader
 using Memoize

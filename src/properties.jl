@@ -1,11 +1,33 @@
 module Properties
 
-using Bijections
+using CosmoReaderBase.ConfigManager
 using Unitful, UnitfulAstro
 
-particle_types = Bijection(Dict(:gas => 0, :dm => 1, :stars => 4, :bh => 5))
-particle_zoom_types = Bijection(Dict(:gas => 0, :dm => 1, :bound1 => 2, :bound2 => 3, :stars => 4, :bh => 5))
-# particle_galaxy_types = Bijection(Dict(:gas => 0, :dm => 1, :bulge => 2, :disk => 3, :stars => 4, :bh => 5))
+
+particle_types = ParticleTypeConfig{Int}()
+c = particle_types
+add_particle_type!(c, 0, :gas, 1)
+add_particle_type!(c, 1, :dm, 2)
+add_particle_type!(c, 4, :stars, 5)
+add_particle_type!(c, 5, :bh, 6)
+
+particle_zoom_types = ParticleTypeConfig{Int}()
+c = particle_types
+add_particle_type!(c, 0, :gas, 1)
+add_particle_type!(c, 1, :dm, 2)
+add_particle_type!(c, 2, :bound1, 3)
+add_particle_type!(c, 3, :bound2, 4)
+add_particle_type!(c, 4, :stars, 5)
+add_particle_type!(c, 5, :bh, 6)
+
+# particle_isolated_types = ParticleTypeConfig{Int}()
+# c = particle_types
+# add_particle_type!(c, 0, :gas, 1)
+# add_particle_type!(c, 1, :dm, 2)
+# add_particle_type!(c, 2, :bulge, 3)
+# add_particle_type!(c, 3, :disk, 4)
+# add_particle_type!(c, 4, :stars, 5)
+# add_particle_type!(c, 5, :bh, 6)
 
 function convert_numdensity(h)
     xH = 0.76
@@ -29,241 +51,129 @@ spin = (nothing, u"kpc*km/s") # check units
 energy = (nothing, nothing) # check units
 density = (h -> 1e10 * h.h0^2, u"Msun/kpc^3")
 numdensity = (convert_numdensity, u"cm^-3")
-sfr = (nothing, nothing) # check units
+sfr = (nothing, u"Msun/yr") # check units
 temp = (nothing, u"K")
 mag = (nothing, nothing) # check units
+none = (nothing, nothing)
 
-particle_props = Bijection(
-    Dict(
-        :pos => "POS",
-        :vel => "VEL",
-        :id => "ID",
-        :mass => "MASS",
-        :u => "U",
-        :rho => "RHO",
-        :ne => "NE",
-        :nh => "NH",
-        :hsml => "HSML",
-        :sfr => "SFR",
-        :a_form => "AGE",
-        :hsms => "HSMS",
-        :acrs => "ACRS",
-        :bhma => "BHMA",
-        :bhmd => "BHMD",
-        :bhpc => "BHPC",
-        :acrb => "ACRB",
-        :pot => "POT",
-        :phid => "PHID",
-        :abvc => "ABVC",
-        :vrms => "VRMS",
-        :vblk => "VBLK",
-        :tngb => "TNGB",
-        :iM => "iM",
-        :zs => "Zs",
-        :cldx => "CLDX",
-        :hott => "HOTT",
-        :temp => "TEMP",
-        :deti => "DETI",
-    ),
-)
+particle_config = PropertyConfig{String}()
+c = particle_config
+add_property!(c, "POS", pos, 1, :pos, :Coordinates, :POS)
+add_property!(c, "VEL", vel, 1, :vel, :Velocities, :VEL)
+add_property!(c, "ID", none, :id, :ParticleIDs, :ID)
+add_property!(c, "MASS", mass, :mass, :Masses, :MASS)
+add_property!(c, "U", energy, :u, :InternalEnergy, :U)
+add_property!(c, "RHO", density, -3, :rho, :Density, :RHO)
+add_property!(c, "NE", numdensity, -3, :ne, :ElectronAbundance, :NE)
+add_property!(c, "NH", numdensity, -3, :nh, :NeutralHydrogenAbundance, :NH)
+add_property!(c, "HSML", pos, 1, :hsml, :StellarHsml, :HSML)
+add_property!(c, "SFR", sfr, :sfr, :StarFormationRate, :SFR)
+add_property!(c, "AGE", none, :a_form, :GFM_StellarFormationTime, :StellarFormationTime, :BH_FormationTime, :FormationTime, :AGE)
+add_property!(c, "HSMS", pos, 1, :hsms, :ChemicalSpreading, :HSMS)
+add_property!(c, "ACRS", (nothing, nothing), :acrs, :ACRS) # unclear units
+add_property!(c, "BHMA", mass, :bhma, :BH_Mass, :BHMA)
+add_property!(c, "BHMD", (nothing, nothing), :bhmd, :BH_Mdot, :BHMD) # accretion rate?
+add_property!(c, "BHPC", none, :bhpc, :BH_Progs, :BHPC)
+add_property!(c, "ACRB", pos, 1, :acrb, :BH_SphereOFInfluence, :ACRB) # test if actually distance
+add_property!(c, "POT", (nothing, nothing), :pot, :Potential, :POT) # potential?
+add_property!(c, "PHID", (nothing, nothing), :phid, :Potentialdot, :PHID) # dPotential/dt?
+add_property!(c, "ABVC", (nothing, nothing), :abvc, :ArtificialBulkViscosityConstant, :ABVC) # viscosity constant?
+add_property!(c, "VRMS", vel, 1, :vrms, :RMS_Velocity, :VRMS)
+add_property!(c, "VBLK", vel, 1, :vblk, :MeanBulkVelocity, :VBLK)
+add_property!(c, "TNGB", none, :tngb, :TrueNumberOfNeighbors, :TNGB)
+add_property!(c, "iM", mass, :im, :GFM_InitialMass, :InitialMass, :iM)
+add_property!(c, "Zs", mass, :zs, :GFM_Metals, :Metals, :Zs)
+add_property!(c, "CLDX", none, :cldx, :ColdFraction, :CLDX)
+add_property!(c, "HOTT", temp, :hott, :HotTemperature, :HOTT)
+add_property!(c, "TEMP", temp, :temp, :Temperature, :TEMP)
+add_property!(c, "DETI", (nothing, nothing), :deti, :DETI) # unclear units
 
-particle_units = Dict(
-    :pos => pos,
-    :vel => vel,
-    :mass => mass,
-    :u => energy,
-    :rho => density,
-    :ne => numdensity,
-    :nh => numdensity,
-    :hsml => pos, # test if actually distance
-    :sfr => sfr,
-    :hsms => pos, # test if actually distance
-    :acrs => (nothing, nothing), # unclear units
-    :bhma => mass,
-    :bhmd => (nothing, nothing), # accretion rate?
-    :acrb => pos, # test if actually distance
-    :pot => (nothing, nothing), # Potential?
-    :phid => (nothing, nothing), # dPotential/dt?
-    :abvc => (nothing, nothing), # viscosity constant?
-    :vrms => vel,
-    :vblk => vel,
-    :iM => mass,
-    :zs => mass,
-    :hott => temp,
-    :temp => temp,
-    :deti => (nothing, nothing), # unclear units
-)
+halo_config = PropertyConfig{String}()
+c = halo_config
+add_property!(c, "GLEN", none, :glen, :GroupLen, :GroupLength, :GLEN)
+add_property!(c, "GOFF", none, :goff, :GroupOffset, :GOFF)
+add_property!(c, "MTOT", mass, :mtot, :GroupMass, :MTOT)
+add_property!(c, "GPOS", pos, 1, :pos, :GroupPos, :GroupPosition, :Position, :GPOS)
+add_property!(c, "MTOP", mass, :mtop, :Group_M_TopHat200, :M_TopHat200, :MTOP)
+add_property!(c, "RTOP", pos, 1, :rtop, :Group_R_TopHat200, :R_TopHat200, :RTOP)
+add_property!(c, "MVIR", mass, :mvir, :Group_M_Virial, :M_Virial, :MVIR)
+add_property!(c, "RVIR", pos, 1, :rvir, :Group_R_Virial, :R_Virial, :RVIR)
+add_property!(c, "MMEA", mass, :mmea, :Group_M_Mean, :M_Mean, :MMEA)
+add_property!(c, "RMEA", pos, 1, :rmea, :Group_R_Mean, :R_Mean, :RMEA)
+add_property!(c, "M200", mass, :m200, :Group_M_Mean200, :M_Mean200, :M200)
+add_property!(c, "R200", pos, 1, :r200, :Group_R_Mean200, :R_Mean200, :R200)
+add_property!(c, "MCRI", mass, :mcri, :Group_M_Crit200, :M_Crit200, :MCRI, :m200cri)
+add_property!(c, "RCRI", pos, 1, :rcri, :Group_R_Crit200, :R_Crit200, :RCRI, :r200cri)
+add_property!(c, "M500", mass, :m500, :Group_M_Mean500, :M_Mean500, :M500)
+add_property!(c, "R500", pos, 1, :r500, :Group_R_Mean500, :R_Mean500, :R500)
+add_property!(c, "M5CC", mass, :m5cc, :Group_M_Crit500, :M_Crit500, :M5CC, :m500cri)
+add_property!(c, "R5CC", pos, 1, :r5cc, :Group_R_Crit500, :R_Crit500, :R5CC, :r500cri)
+add_property!(c, "M25K", mass, :m25k, :Group_M_Crit2500, :M_Crit2500, :M25K, :m2500cri)
+add_property!(c, "R25K", pos, 1, :r25k, :Group_R_Crit2500, :R_Crit2500, :R25K, :r2500cri)
+add_property!(c, "MGAS", mass, :mgas, :Group_M_Gas, :M_Gas, :MGAS)
+add_property!(c, "MSTR", mass, :mstr, :Group_M_Stars, :M_Stars, :MSTR, :mstar)
+add_property!(c, "TGAS", (nothing, nothing), :tgas, :Group_T_Gas, :T_Gas, :TGAS) # [KeV]?
+add_property!(c, "LGAS", (1e44, u"erg/s"), :lgas, :Group_L_Gas, :L_Gas, :LGAS)
+add_property!(c, "YGAS", none, :ygas, :Group_Y_Gas, :Y_Gas, :YGAS)
+add_property!(c, "NCON", none, :ncon, :Group_N_Contaminating, :N_Contaminating, :NCON)
+add_property!(c, "MCON", mass, :mcon, :Group_M_Contaminating, :M_Contaminating, :MCON)
+add_property!(c, "NSUB", none, :nsub, :GroupNsubs, :Nsubs, :NSUB)
+add_property!(c, "FSUB", none, :fsub, :GroupFirstSub, :FirstSub, :FSUB)
 
-halo_props = Bijection(
-    Dict(
-        :glen => "GLEN",
-        :goff => "GOFF",
-        :mtot => "MTOT",
-        :pos => "GPOS",
-        :mtop => "MTOP",
-        :rtop => "RTOP",
-        :mvir => "MVIR",
-        :rvir => "RVIR",
-        :mmea => "MMEA",
-        :rmea => "RMEA",
-        :m200 => "M200",
-        :r200 => "R200",
-        :mcri => "MCRI",
-        :rcri => "RCRI",
-        :m500 => "M500",
-        :r500 => "R500",
-        :m5cc => "M5CC",
-        :r5cc => "R5CC",
-        :m25k => "M25K",
-        :r25k => "R25K",
-        :mgas => "MGAS",
-        :mstr => "MSTR",
-        :tgas => "TGAS",
-        :lgas => "LGAS",
-        :ygas => "YGAS",
-        :ncon => "NCON",
-        :mcon => "MCON",
-        :nsub => "NSUB",
-        :fsub => "FSUB",
-    ),
-)
+subhalo_config = PropertyConfig{String}()
+c = subhalo_config
+add_property!(c, "SLEN", none, :slen, :SubhaloLen, :SubhaloLength, :SLEN)
+add_property!(c, "SOFF", none, :soff, :SubhaloOffset, :SOFF)
+add_property!(c, "SSUB", none, :ssub, :SubhaloParent, :SSUB)
+add_property!(c, "MSUB", mass, :msub, :SubhaloMass, :Mass, :MSUB)
+add_property!(c, "SPOS", pos, 1, :pos, :SubhaloPos, :SubhaloPosition, :Position, :SPOS)
+add_property!(c, "SVEL", (h -> 1 + h.z, u"km/s"), 1, :svel, :SubhaloVel, :SubhaloVelocity, :Velocity, :SVEL) # saved in physical units
+add_property!(c, "SCM", pos, 1, :scm, :SubhaloCM, :SubhaloCenterOfMass, :CenterOfMass, :SCM)
+add_property!(c, "SPIN", spin, :spin, :SubhaloSpin, :SPIN) # test if actually spin
+add_property!(c, "DSUB", vel, 1, :dsub, :SubhaloVelDisp, :SubhaloVelocityDispersion, :VelDisp, :VelocityDispersion, :DSUB) # TODO: find out if dsub is km/s and not with weird sqrt factor
+add_property!(c, "VMAX", vel, 1, :vmax, :SubhaloVmax, :Vmax, :VMAX)
+add_property!(c, "RMAX", pos, 1, :rmax, :SubhaloVmaxRad, :VmaxRad, :RMAX)
+add_property!(c, "RHMS", pos, 1, :rhms, :SubhaloHalfmassRad, :HalfmassRad, :RHMS)
+add_property!(c, "SHMR", pos, 1, :shmr, :SubhaloHalfmassRadStars, :HalfmassRadStars, :SHMR)
+add_property!(c, "REFF", (h -> (1 + h.z) / h.h0, u"kpc"), 1, :reff, :SubhaloEffectiveRadius, :SubhaloEffRad, :EffectiveRadius, :EffRad, :REFF) # saved in physical units
+add_property!(c, "MBID", none, :mbid, :SubhaloIDMostbound, :IDMostbound, :MBID)
+add_property!(c, "GRNR", none, :grnr, :SubhaloGrNr, :GrNr, :SubhaloGroupNumber, :GroupNumber, :GRNR)
+add_property!(c, "SMST", mass, :smst, :SubhaloMassType, :MassType, :SMST)
+add_property!(c, "SLUM", mag, :slum, :SubhaloStellarPhotometrics, :StellarPhotometrics, :SubhaloStellarPhotometricsRest, :StellarPhotometricsRest, :SLUM)
+add_property!(c, "SLAT", mag, :slat, :SubhaloStellarPhotometricsObs, :StellarPhotometricsObs, :SLAT)
+add_property!(c, "SLOB", mag, :slob, :SubhaloStellarPhotometricsDust, :StellarPhotometricsDust, :SubhaloStellarPhotometricsDustRest, :StellarPhotometricsDustRest, :SLOB)
+add_property!(c, "DUST", (nothing, nothing), :dust, :SubhaloDust, :Dust, :DUST) # unclear units
+add_property!(c, "SAGE", none, :sage, :SubhaloStarAge, :StarAge, :SubhaloStellarAge, :StellarAge, :SAGE)
+add_property!(c, "SZ", none, :sz, :SubhaloStarMetallicity, :StarMetallicity, :SubhaloStellarMetallicity, :StellarMetallicity, :SZ) # unclear if actually stellar metallicity or gas metallicity
+add_property!(c, "SSFR", sfr, :sfr, :SubhaloSFR, :SSFR, :SFR)
+add_property!(c, "SANG", (nothing, u"kpc*km/s"), :sang, :SubhaloSpecificAngularMomentum, :SpecificAngularMomentum, :SANG)
 
-bighalo_props = Bijection(Dict( #
-    :bgpo => "BGPO",
-    :bgma => "BGMA",
-    :bgra => "BGRA",
-))
+# big groups: M > 10^14 M⊙
+bighalo_config = PropertyConfig{String}()
+c = bighalo_config
+add_property!(c, "BGPO", pos, 1, :bgpo, :BigGroupPos, :BigGroupPosition, :Position, :BGPO, :bgpos)
+add_property!(c, "BGMA", mass, :bgma, :BigGroupMass, :Mass, :BGMA, :bgmass)
+add_property!(c, "BGRA", pos, 1, :bgra, :BigGroupRad, :Rad, :Radius, :BGRA, :bgrad)
 
-subhalo_props = Bijection(
-    Dict(
-        :slen => "SLEN",
-        :soff => "SOFF",
-        :ssub => "SSUB",
-        :msub => "MSUB",
-        :pos => "SPOS",
-        :vel => "SVEL",
-        :scm => "SCM",
-        :spin => "SPIN",
-        :dsub => "DSUB",
-        :vmax => "VMAX",
-        :rmax => "RMAX",
-        :rhms => "RHMS",
-        :shmr => "SHMR",
-        :reff => "REFF",
-        :mbid => "MBID",
-        :grnr => "GRNR",
-        :smst => "SMST",
-        :slum => "SLUM",
-        :slat => "SLAT",
-        :slob => "SLOB",
-        :dust => "DUST",
-        :sage => "SAGE",
-        :sz => "SZ",
-        :sfr => "SSFR",
-        :sang => "SANG",
-    ),
-)
 
-subfind_units = Dict(
-    :mtot => mass,
-    :pos => pos,
-    :mtop => mass,
-    :rtop => pos,
-    :mvir => mass,
-    :rvir => pos,
-    :mmea => mass,
-    :rmea => pos,
-    :m200 => mass,
-    :r200 => pos,
-    :mcri => mass,
-    :rcri => pos,
-    :m500 => mass,
-    :r500 => pos,
-    :m5cc => mass,
-    :r5cc => pos,
-    :m25k => mass,
-    :r25k => pos,
-    :mgas => mass,
-    :mstr => mass,
-    :tgas => (nothing, nothing), # [KeV]?
-    :lgas => (1e44, u"erg/s"),
-    :mcon => mass,
-    :bgpo => pos,
-    :bgma => mass,
-    :bgra => pos,
-    :msub => mass,
-    :vel => (h -> 1 + h.z, u"km/s"), # saved in physical units
-    :scm => pos,
-    :spin => spin, # test if actually spin
-    :dsub => (nothing, nothing), # velocity dispersion?
-    :vmax => vel,
-    :rmax => pos,
-    :rhms => pos,
-    :shmr => pos,
-    :reff => (h -> (1 + h.z) / h.h0, u"kpc"), # saved in physical units
-    :smst => mass,
-    :slum => mag,
-    :slat => mag,
-    :slob => mag,
-    :dust => (nothing, nothing), # units unclear
-    :sage => (nothing, nothing), # expansion factor parameter
-    :sfr => (nothing, u"Msun/yr"),
-    :sang => spin,
-)
+tree_config = PropertyConfig{Symbol}()
+c = tree_config
+add_property!(c, :m_mean200, mass, :m200, :mmea, :Group_M_Mean200, :M_Mean200, :Group_M_Mean, :M_Mean, :M200, :MMEA, :m_mean200)
+add_property!(c, :m_crit200, mass, :mcri, :Group_M_Crit200, :M_Crit200, :MCRI, :m200cri, :m_crit200)
+add_property!(c, :m_tophat, mass, :mtop, :mvir, :Group_M_TopHat200, :M_TopHat200, :Group_M_Virial, :M_Virial, :MTOP, :MVIR, :m_tophat)
+add_property!(c, :veldisp, vel, 1, :dsub, :SubhaloVelDisp, :SubhaloVelocityDispersion, :VelDisp, :VelocityDispersion, :DSUB, :veldisp) # TODO: find out if dsub is km/s and not with weird sqrt factor
+add_property!(c, :most_bound_id, none, :mbid, :SubhaloIDMostbound, :IDMostbound, :MBID, :most_bound_id)
+add_property!(c, :subhalf_mass, pos, 1, :rhms, :SubhaloHalfmassRad, :HalfmassRad, :RHMS, :subhalf_mass)
+add_property!(c, :submasstab, mass, :smst, :SubhaloMassType, :MassType, :SMST, :submasstab)
+add_property!(c, :spin, spin, :spin, :SubhaloSpin, :SPIN) # test if actually spin
+add_property!(c, :snapnum, none, :snapnum, :SnapNum)
+add_property!(c, :filenr, none, :filenr, :FileNr)
+add_property!(c, :subhalo_index, none, :subhalo_index, :SubfindIndex) # ID within single file (not global ID)
+add_property!(c, :first_progenitor, none, :first_progenitor, :FirstProgenitorID)
+add_property!(c, :next_progenitor, none, :next_progenitor, :NextProgenitorID)
+add_property!(c, :descendant, none, :descendant, :DescendantID)
+add_property!(c, :first_halo_in_fof_group, none, :first_halo_in_fof_group, :FirstSubhaloInFOFGroupID)
+add_property!(c, :next_halo_in_fof_group, none, :next_halo_in_fof_group, :NextSubhaloInFOFGroupID)
+add_property!(c, :len, none, :len, :Length)
 
-tree_props = Dict( #
-    :m200 => :m_mean200, # ask if correct
-    :mmea => :m_mean200, # ask if correct
-    :mcri => :m_crit200, # ask if correct
-    :mtop => :m_tophat, # ask if correct
-    :mvir => :m_tophat, # ask if correct
-    :dsub => :veldisp, # ask if correct
-    :mbid => :most_bound_id,
-    :rhms => :subhalf_mass, # ask if correct
-    :smst => :submasstab,
-)
-
-tree_units = Dict(
-    :m200 => mass,
-    :mmea => mass,
-    :mcri => mass,
-    :mtop => mass,
-    :mvir => mass,
-    :pos => pos,
-    :vel => vel,
-    :dsub => (nothing, nothing), # velocity dispersion?
-    :vmax => vel,
-    :spin => spin,
-    :rhms => mass,
-    :smst => mass,
-)
-
-propexp = Dict(
-    :pos => 1,
-    :vel => 1,
-    :vrms => 1,
-    :vblk => 1,
-    :pos => 1,
-    :rtop => 1,
-    :rvir => 1,
-    :rmea => 1,
-    :r200 => 1,
-    :rcri => 1,
-    :r500 => 1,
-    :r5cc => 1,
-    :r25k => 1,
-    :bgpo => 1,
-    :bgra => 1,
-    :vel => 1,
-    :scm => 1,
-    :vmax => 1,
-    :rmax => 1,
-    :rhms => 1,
-    :shmr => 1,
-    :reff => 1,
-    :rho => -3,
-    :ne => -3,
-    :nh => -3,
-)
-
-end
+end # module
