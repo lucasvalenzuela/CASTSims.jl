@@ -127,7 +127,7 @@ add_property!(c, "SOFF", none, :soff, :SubhaloOffset, :SOFF)
 add_property!(c, "SSUB", none, :ssub, :SubhaloParent, :SSUB)
 add_property!(c, "MSUB", mass, :msub, :SubhaloMass, :Mass, :MSUB)
 add_property!(c, "SPOS", pos, 1, :pos, :SubhaloPos, :SubhaloPosition, :Position, :SPOS)
-add_property!(c, "SVEL", (h -> 1 + h.z, u"km/s"), 1, :svel, :SubhaloVel, :SubhaloVelocity, :Velocity, :SVEL) # saved in physical units
+add_property!(c, "SVEL", (h -> 1 + h.z, u"km/s"), 1, :vel, :SubhaloVel, :SubhaloVelocity, :Velocity, :SVEL) # saved in physical units
 add_property!(c, "SCM", pos, 1, :scm, :SubhaloCM, :SubhaloCenterOfMass, :CenterOfMass, :SCM)
 add_property!(c, "SPIN", spin, :spin, :SubhaloSpin, :SPIN) # test if actually spin
 add_property!(c, "DSUB", vel, 1, :dsub, :SubhaloVelDisp, :SubhaloVelocityDispersion, :VelDisp, :VelocityDispersion, :DSUB) # TODO: find out if dsub is km/s and not with weird sqrt factor
