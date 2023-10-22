@@ -82,7 +82,7 @@ add_property!(c, "VRMS", vel, 1, :vrms, :RMS_Velocity, :VRMS)
 add_property!(c, "VBLK", vel, 1, :vblk, :MeanBulkVelocity, :VBLK)
 add_property!(c, "TNGB", none, :tngb, :TrueNumberOfNeighbors, :TNGB)
 add_property!(c, "iM", mass, :im, :GFM_InitialMass, :InitialMass, :iM)
-add_property!(c, "Zs", mass, :zs, :GFM_Metals, :Metals, :Zs)
+add_property!(c, "Zs", mass, (:He, :C, :Ca, :O, :N, :Ne, :Mg, :S, :Si, :Fe, :Ej), :zs, :GFM_Metals, :Metals, :Zs)
 add_property!(c, "CLDX", none, :cldx, :ColdFraction, :CLDX)
 add_property!(c, "HOTT", temp, :hott, :HotTemperature, :HOTT)
 add_property!(c, "TEMP", temp, :temp, :Temperature, :TEMP)
@@ -110,11 +110,11 @@ add_property!(c, "M5CC", mass, :m5cc, :Group_M_Crit500, :M_Crit500, :M5CC, :m500
 add_property!(c, "R5CC", pos, 1, :r5cc, :Group_R_Crit500, :R_Crit500, :R5CC, :r500cri)
 add_property!(c, "M25K", mass, :m25k, :Group_M_Crit2500, :M_Crit2500, :M25K, :m2500cri)
 add_property!(c, "R25K", pos, 1, :r25k, :Group_R_Crit2500, :R_Crit2500, :R25K, :r2500cri)
-add_property!(c, "MGAS", mass, :mgas, :Group_M_Gas, :M_Gas, :MGAS)
-add_property!(c, "MSTR", mass, :mstr, :Group_M_Stars, :M_Stars, :MSTR, :mstar)
-add_property!(c, "TGAS", (nothing, nothing), :tgas, :Group_T_Gas, :T_Gas, :TGAS) # [KeV]?
-add_property!(c, "LGAS", (1e44, u"erg/s"), :lgas, :Group_L_Gas, :L_Gas, :LGAS)
-add_property!(c, "YGAS", none, :ygas, :Group_Y_Gas, :Y_Gas, :YGAS)
+add_property!(c, "MGAS", mass, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :mgas, :Group_M_Gas, :M_Gas, :MGAS)
+add_property!(c, "MSTR", mass, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :mstr, :Group_M_Stars, :M_Stars, :MSTR, :mstar)
+add_property!(c, "TGAS", (nothing, nothing), (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :tgas, :Group_T_Gas, :T_Gas, :TGAS) # [KeV]?
+add_property!(c, "LGAS", (1e37, u"J/s"), (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :lgas, :Group_L_Gas, :L_Gas, :LGAS) # 1e44 erg/s
+add_property!(c, "YGAS", none, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :ygas, :Group_Y_Gas, :Y_Gas, :YGAS)
 add_property!(c, "NCON", none, :ncon, :Group_N_Contaminating, :N_Contaminating, :NCON)
 add_property!(c, "MCON", mass, :mcon, :Group_M_Contaminating, :M_Contaminating, :MCON)
 add_property!(c, "NSUB", none, :nsub, :GroupNsubs, :Nsubs, :NSUB)
@@ -138,10 +138,10 @@ add_property!(c, "SHMR", pos, 1, :shmr, :SubhaloHalfmassRadStars, :HalfmassRadSt
 add_property!(c, "REFF", (h -> (1 + h.z) / h.h0, u"kpc"), 1, :reff, :SubhaloEffectiveRadius, :SubhaloEffRad, :EffectiveRadius, :EffRad, :REFF) # saved in physical units
 add_property!(c, "MBID", none, :mbid, :SubhaloIDMostbound, :IDMostbound, :MBID)
 add_property!(c, "GRNR", none, :grnr, :SubhaloGrNr, :GrNr, :SubhaloGroupNumber, :GroupNumber, :GRNR)
-add_property!(c, "SMST", mass, :smst, :SubhaloMassType, :MassType, :SMST)
-add_property!(c, "SLUM", mag, :slum, :SubhaloStellarPhotometrics, :StellarPhotometrics, :SubhaloStellarPhotometricsRest, :StellarPhotometricsRest, :SLUM)
-add_property!(c, "SLAT", mag, :slat, :SubhaloStellarPhotometricsObs, :StellarPhotometricsObs, :SLAT)
-add_property!(c, "SLOB", mag, :slob, :SubhaloStellarPhotometricsDust, :StellarPhotometricsDust, :SubhaloStellarPhotometricsDustRest, :StellarPhotometricsDustRest, :SLOB)
+add_property!(c, "SMST", mass, (:gas, :dm, :bound1, :bound2, :stars, :bh), :smst, :SubhaloMassType, :MassType, :SMST)
+add_property!(c, "SLUM", mag, (:u, :V, :g, :r, :i, :z, :Y, :J, :H, :K, :L, :M), :slum, :SubhaloStellarPhotometrics, :StellarPhotometrics, :SubhaloStellarPhotometricsRest, :StellarPhotometricsRest, :SLUM)
+add_property!(c, "SLAT", mag, (:u, :V, :g, :r, :i, :z, :Y, :J, :H, :K, :L, :M), :slat, :SubhaloStellarPhotometricsObs, :StellarPhotometricsObs, :SLAT)
+add_property!(c, "SLOB", mag, (:u, :V, :g, :r, :i, :z, :Y, :J, :H, :K, :L, :M), :slob, :SubhaloStellarPhotometricsDust, :StellarPhotometricsDust, :SubhaloStellarPhotometricsDustRest, :StellarPhotometricsDustRest, :SLOB)
 add_property!(c, "DUST", (nothing, nothing), :dust, :SubhaloDust, :Dust, :DUST) # unclear units
 add_property!(c, "SAGE", none, :sage, :SubhaloStarAge, :StarAge, :SubhaloStellarAge, :StellarAge, :SAGE)
 add_property!(c, "SZ", none, :sz, :SubhaloStarMetallicity, :StarMetallicity, :SubhaloStellarMetallicity, :StellarMetallicity, :SZ) # unclear if actually stellar metallicity or gas metallicity
