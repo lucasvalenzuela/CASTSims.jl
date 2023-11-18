@@ -66,6 +66,21 @@ box = CosmoBox("My Great Box", "/dir/to/simulation")
 zoom_box = ZoomBox("My Great Zoom Box", "/dir/to/zoom/simulation")  # zoom simulations have shifted Peano-Hilbert keys
 ```
 
+To add or change the default configuration of the simulations, refer to the
+[config documentation](https://juliacosmosims.gitlab.io/CosmoReaderBase.jl/dev/configutils/).
+For example, to modify the properties of the particles, halos, and subhalos, do the following:
+```julia
+sim = CosmoBox("/dir/to/simulation")
+pconfig = sim.config.particle_config
+add_property!(pconfig, "NEWPROP", (h -> 1e10 / h.h0, u"Msun"), :newprop, :NEWPROP, :np)
+add_identifier!(pconfig, "MASS", :my_mass)
+delete!(pconfig, "TEMP")
+
+# halo and subhalo configuration objects
+hconfig = sim.config.halo_config
+sconfig = sim.config.subhalo_config
+```
+
 For information on how to access the contents of the simulations, refer to the documentations of
 [`CosmoReaderBase.jl`](https://gitlab.com/juliacosmosims/CosmoReaderBase.jl) and
 [`GadgetReader.jl`](https://gitlab.com/juliacosmosims/GadgetReader.jl).
@@ -83,4 +98,5 @@ Box2b
 Box3
 Box4
 get_box
+get_config
 ```
