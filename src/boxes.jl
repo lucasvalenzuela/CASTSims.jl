@@ -1,4 +1,5 @@
 const magneticum_dirs = ["/HydroSims/Magneticum/", "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/"]
+const cache_dirs = ["/e/ocean3/Other-Simulations/Magneticum/"]
 
 """
     get_magneticum_dir()
@@ -7,6 +8,8 @@ Returns the Magneticum directory used.
 
 Uses `ENV["MAGNETICUM_DIR]` if set, otherwise "/HydroSims/Magneticum/" if available, and otherwise
 "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/".
+
+See also [`get_cache_dir`](@ref).
 """
 function get_magneticum_dir()
     if haskey(ENV, "MAGNETICUM_DIR")
@@ -20,26 +23,60 @@ function get_magneticum_dir()
     error("No Magneticum directory found! You can set it as the environment variable MAGNETICUM_DIR.")
 end
 
+"""
+    get_cache_dir()
+
+Returns the Magneticum cache directory used.
+
+Uses `ENV["MAGNETICUM_CACHE_DIR]` if set, otherwise "/e/ocean3/Other-Simulations/Magneticum/"
+if available, and otherwise the regular Magneticum directory.
+
+See also [`get_magneticum_dir`](@ref).
+"""
+function get_cache_dir()
+    if haskey(ENV, "MAGNETICUM_CACHE_DIR")
+        return ENV["MAGNETICUM_CACHE_DIR"]
+    end
+
+    for dir in cache_dirs
+        isdir(dir) && return dir
+    end
+
+    return get_magneticum_dir()
+end
+
+isusm() = isdir(magneticum_dirs[1])
+
 
 abstract type GadgetBoxParams end
 
 struct CosmoBoxParams <: GadgetBoxParams
     name::String
     dir::String
+    cachedir::Union{Nothing,String}
 end
+
+CosmoBoxParams(name, dir) = CosmoBoxParams(name, dir, nothing)
 
 struct ZoomBoxParams <: GadgetBoxParams
     name::String
     dir::String
+    cachedir::Union{Nothing,String}
 end
 
+ZoomBoxParams(name, dir) = ZoomBoxParams(name, dir, nothing)
+
+
+function _get_paths(reldir)
+    joinpath(get_magneticum_dir(), reldir), joinpath(get_cache_dir(), reldir)
+end
 
 function box0_params(res, type)
     if res === :mr
         if type === :bao
-            return CosmoBoxParams("Box0 (mr)", joinpath(get_magneticum_dir(), "Box0/mr_bao"))
+            return CosmoBoxParams("Box0 (mr)", _get_paths("Box0/mr_bao")...)
         elseif type === :dm
-            return CosmoBoxParams("Box0 (mr,dm)", joinpath(get_magneticum_dir(), "Box0/mr_dm"))
+            return CosmoBoxParams("Box0 (mr,dm)", _get_paths("Box0/mr_dm")...)
         end
     end
 
@@ -48,12 +85,11 @@ function box0_params(res, type)
 end
 
 function box1_params(res, type)
-    path = joinpath(get_magneticum_dir(), "Box1a")
     if res === :mr
         if type === :bao
-            return CosmoBoxParams("Box1 (mr)", joinpath(path, "mr_bao"))
+            return CosmoBoxParams("Box1 (mr)", _get_paths("Box1a/mr_bao")...)
         elseif type === :dm
-            return CosmoBoxParams("Box1 (mr,dm)", joinpath(path, "mr_dm"))
+            return CosmoBoxParams("Box1 (mr,dm)", _get_paths("Box1a/mr_dm")...)
         end
     end
 
@@ -70,7 +106,7 @@ function box1_params(vals::NamedTuple)
     dir = joinpath(path, name)
     isdir(dir) || @warn "This box is not available!"
 
-    return CosmoBoxParams("Box1 (mr,paramtest)", dir)
+    return CosmoBoxParams("Box1 (mr,paramtest)", dir, joinpath(get_cache_dir(), "Box1a", name))
 end
 
 """
@@ -95,12 +131,11 @@ function _get_box1_version_params(name)
 end
 
 function box2_params(res, type)
-    path = joinpath(get_magneticum_dir(), "Box2")
     if res === :hr
         if type === :bao
-            return CosmoBoxParams("Box2 (hr)", joinpath(path, "hr_bao"))
+            return CosmoBoxParams("Box2 (hr)", _get_paths("Box2/hr_bao")...)
         elseif type === :dm
-            return CosmoBoxParams("Box2 (hr,dm)", joinpath(path, "hr_dm"))
+            return CosmoBoxParams("Box2 (hr,dm)", _get_paths("Box2/hr_dm")...)
         end
     end
 
@@ -109,12 +144,11 @@ function box2_params(res, type)
 end
 
 function box2b_params(res, type)
-    path = joinpath(get_magneticum_dir(), "Box2b")
     if res === :hr
         if type === :bao
-            return CosmoBoxParams("Box2b (hr)", joinpath(path, "hr_bao"))
+            return CosmoBoxParams("Box2b (hr)", _get_paths("Box2b/hr_bao")...)
         elseif type === :dm
-            return CosmoBoxParams("Box2b (hr,dm)", joinpath(path, "hr_dm"))
+            return CosmoBoxParams("Box2b (hr,dm)", _get_paths("Box2b/hr_dm")...)
         end
     end
 
@@ -123,18 +157,17 @@ function box2b_params(res, type)
 end
 
 function box3_params(res, type)
-    path = joinpath(get_magneticum_dir(), "Box3")
     if res === :hr
         if type === :bao
-            return CosmoBoxParams("Box3 (hr)", joinpath(path, "hr_bao"))
+            return CosmoBoxParams("Box3 (hr)", _get_paths("Box3/hr_bao")...)
         elseif type === :lisa
-            return CosmoBoxParams("Box3 (hr,lisa)", joinpath(path, "hr_lisa"))
+            return CosmoBoxParams("Box3 (hr,lisa)", _get_paths("Box3/hr_lisa")...)
         elseif type === :dm
-            return CosmoBoxParams("Box3 (hr,dm)", joinpath(path, "hr_dm"))
+            return CosmoBoxParams("Box3 (hr,dm)", _get_paths("Box3/hr_dm")...)
         end
     elseif res === :uhr
         if type === :bao || type === :lisa
-            return CosmoBoxParams("Box3 (uhr,lisa)", joinpath(path, "uhr_lisa"))
+            return CosmoBoxParams("Box3 (uhr,lisa)", _get_paths("Box3/hr_lisa")...)
         elseif type === :dm
         end
     end
@@ -145,16 +178,15 @@ end
 
 
 function box4_params(res, type)
-    path = joinpath(get_magneticum_dir(), "Box4")
     if res === :uhr
         if type === :bao
-            return CosmoBoxParams("Box4 (uhr)", joinpath(path, isusm() ? "uhr_test" : "uhr_bao"))
+            return CosmoBoxParams("Box4 (uhr)", _get_paths(isusm() ? "Box4/uhr_test" : "Box4/uhr_bao")...)
         elseif type === :dm
-            return CosmoBoxParams("Box4 (uhr,dm)", joinpath(path, "uhr_dm"))
+            return CosmoBoxParams("Box4 (uhr,dm)", _get_paths("Box4/uhr_dm")...)
         end
     elseif res === :hr && isusm()
         if type === :bao
-            return CosmoBoxParams("Box4 (hr)", joinpath(path, "hr_kobayashi"))
+            return CosmoBoxParams("Box4 (hr)", _get_paths("Box4/hr_kobayashi")...)
         end
     end
 

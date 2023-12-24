@@ -28,6 +28,7 @@ Return a configuration object from the parameters.
         copy(P.subhalo_config),
         GadgetReader.DefaultSnapshotManager.get_snapshot_manager(; kwargs...),
         _mergertree_manager(),
+        GadgetReader.GadgetCache(box.cachedir),
     )
 end
 
@@ -42,6 +43,7 @@ end
         copy(P.subhalo_config),
         GadgetReader.DefaultSnapshotManager.get_snapshot_manager(; kwargs...),
         _mergertree_manager(),
+        GadgetReader.GadgetCache(box.cachedir),
     )
 end
 
