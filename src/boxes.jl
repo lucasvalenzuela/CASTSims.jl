@@ -1,17 +1,19 @@
 function get_magneticum_dir()
-    if isusm()
-        return "/HydroSims/Magneticum"
+    if haskey(ENV, "MAGNETICUM_DIR")
+        return ENV["MAGNETICUM_DIR"]
+    elseif isusm()
+        # dorc and cast
+        return "/HydroSims/Magneticum/"
+    elseif islrz()
+        # C2PAP & SuperMuc
+        return "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/"
+    else
+        error("No Magneticum directory found! You can set it as the environment variable MAGNETICUM_DIR.")
     end
-
-    # C2PAP & SuperMuc
-    return "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/"
-
 end
 
-function isusm()
-    host = gethostname()
-    startswith(host, "dorc") || startswith(host, "cast")
-end
+isusm() = isdir("/HydroSims/Magneticum")
+islrz() = isdir("/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum")
 
 
 abstract type GadgetBoxParams end
