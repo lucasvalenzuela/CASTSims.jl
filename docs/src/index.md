@@ -80,4 +80,5 @@ Box3
 Box4
 get_box
 get_config
+get_magneticum_dir
 ```
