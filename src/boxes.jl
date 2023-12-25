@@ -167,7 +167,7 @@ function box3_params(res, type)
         end
     elseif res === :uhr
         if type === :bao || type === :lisa
-            return CosmoBoxParams("Box3 (uhr,lisa)", _get_paths("Box3/hr_lisa")...)
+            return CosmoBoxParams("Box3 (uhr,lisa)", _get_paths("Box3/uhr_lisa")...)
         elseif type === :dm
         end
     end
