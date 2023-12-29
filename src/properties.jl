@@ -12,7 +12,7 @@ add_particle_type!(c, 4, :stars, 5)
 add_particle_type!(c, 5, :bh, 6)
 
 particle_zoom_types = ParticleTypeConfig{Int}()
-c = particle_types
+c = particle_zoom_types
 add_particle_type!(c, 0, :gas, 1)
 add_particle_type!(c, 1, :dm, 2)
 add_particle_type!(c, 2, :bound1, 3)
@@ -20,14 +20,14 @@ add_particle_type!(c, 3, :bound2, 4)
 add_particle_type!(c, 4, :stars, 5)
 add_particle_type!(c, 5, :bh, 6)
 
-# particle_isolated_types = ParticleTypeConfig{Int}()
-# c = particle_types
-# add_particle_type!(c, 0, :gas, 1)
-# add_particle_type!(c, 1, :dm, 2)
-# add_particle_type!(c, 2, :bulge, 3)
-# add_particle_type!(c, 3, :disk, 4)
-# add_particle_type!(c, 4, :stars, 5)
-# add_particle_type!(c, 5, :bh, 6)
+particle_isolated_types = ParticleTypeConfig{Int}()
+c = particle_isolated_types
+add_particle_type!(c, 0, :gas, 1)
+add_particle_type!(c, 1, :dm, 2)
+add_particle_type!(c, 2, :bulge, 3)
+add_particle_type!(c, 3, :disk, 4)
+add_particle_type!(c, 4, :stars, 5)
+add_particle_type!(c, 5, :bh, 6)
 
 function convert_numdensity(h)
     xH = 0.76
@@ -56,8 +56,11 @@ temp = (nothing, u"K")
 mag = (nothing, nothing) # check units
 none = (nothing, nothing)
 
+simtime = (h -> 0.9777922216807892 / h.h0, u"Gyr") # ustrip(u"Gyr", 1u"kpc"/1u"km/s"); should theoretically also be divided by sqrt(h.s + 1), but z=0 for isolated simulations
+
 particle_config = PropertyConfig{String}()
 c = particle_config
+add_property!(c, "_SIMULATION_HEADER", simtime, :simulation_time) # needed for the time of isolated simulations, given in the header
 add_property!(c, "POS", pos, 1, :pos, :Coordinates, :POS)
 add_property!(c, "VEL", vel, 1, :vel, :Velocities, :VEL)
 add_property!(c, "ID", none, :id, :ParticleIDs, :ID)

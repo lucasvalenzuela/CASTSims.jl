@@ -71,6 +71,7 @@ For information on how to access the contents of the simulations, refer to the d
 ```@docs
 CosmoBox
 ZoomBox
+IsolatedBox
 Box0
 Box1
 get_box1_versions

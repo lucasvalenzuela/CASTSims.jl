@@ -66,6 +66,14 @@ end
 
 ZoomBoxParams(name, dir) = ZoomBoxParams(name, dir, nothing)
 
+struct IsolatedBoxParams <: GadgetBoxParams
+    name::String
+    dir::String
+    cachedir::Union{Nothing,String}
+end
+
+IsolatedBoxParams(name, dir) = IsolatedBoxParams(name, dir, nothing)
+
 
 function _get_paths(reldir)
     joinpath(get_magneticum_dir(), reldir), joinpath(get_cache_dir(), reldir)

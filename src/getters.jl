@@ -22,6 +22,7 @@ Return a configuration object from the parameters.
         box.name,
         true,
         false,
+        true,
         copy(P.particle_types),
         copy(P.particle_config),
         copy(P.halo_config),
@@ -37,7 +38,24 @@ end
         box.name,
         true,
         centered_around_zero,
+        true,
         copy(P.particle_zoom_types),
+        copy(P.particle_config),
+        copy(P.halo_config),
+        copy(P.subhalo_config),
+        GadgetReader.DefaultSnapshotManager.get_snapshot_manager(; kwargs...),
+        _mergertree_manager(),
+        GadgetReader.GadgetCache(box.cachedir),
+    )
+end
+
+@memoize function get_config(box::IsolatedBoxParams; centered_around_zero=true, kwargs...)
+    GadgetReaderConfig(
+        box.name,
+        false,
+        centered_around_zero,
+        false,
+        copy(P.particle_isolated_types),
         copy(P.particle_config),
         copy(P.halo_config),
         copy(P.subhalo_config),
@@ -104,6 +122,25 @@ three directions.
 """
 @memoize ZoomBox(name, dir; kwargs...) = get_box(ZoomBoxParams(name, dir); kwargs...)
 ZoomBox(dir; kwargs...) = ZoomBox("Generic Zoom Box", dir; kwargs...)
+
+"""
+    IsolatedBox([name="Generic Isolated Box",] dir; kwargs...) -> GadgetSimulation
+
+Returns a non-periodic isolated simulation with the given `name` at the directory `dir`.
+
+The properties are the same as for [`CosmoBox`](@ref), except that `isperiodic=false` and
+`is_cosmological=false`. This is relevant for the simulation time, which is not dependent on redshift.
+
+# Keyword Arguments
+- `snapdirprefix="snapdir_"`: prefix for snapshot directories
+- `snapprefix="snap_"`: prefix for snapshot files
+- `subdirprefix="groups_"`: prefix for SubFind directories
+- `subprefix="sub_"`: prefix for SubFind files
+- `centered_around_zero=true`: whether the coordinates are centered around the origin `[0, 0, 0]`. If `false`,
+  it is assumed that the origin is the lower leftmost corner of the box (as for non-isolated simulations)
+"""
+@memoize IsolatedBox(name, dir; kwargs...) = get_box(IsolatedBoxParams(name, dir); kwargs...)
+IsolatedBox(dir; kwargs...) = IsolatedBox("Generic Isolated Box", dir; kwargs...)
 
 """
     Box0(res=:mr, type=:bao)
