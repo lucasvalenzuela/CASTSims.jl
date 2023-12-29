@@ -56,6 +56,7 @@ temp = (nothing, u"K")
 mag = (nothing, nothing) # check units
 none = (nothing, nothing)
 
+# TODO: check if this is correct
 simtime = (h -> 0.9777922216807892 / h.h0, u"Gyr") # ustrip(u"Gyr", 1u"kpc"/1u"km/s"); should theoretically also be divided by sqrt(h.s + 1), but z=0 for isolated simulations
 
 particle_config = PropertyConfig{String}()
