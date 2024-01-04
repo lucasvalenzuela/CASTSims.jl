@@ -1,5 +1,5 @@
 function _mergertree_manager()
-    GadgetReader.DefaultMergerTreeManager.mergertree_manager(copy(P.tree_config))
+    GadgetReader.DefaultMergerTreeManager.LHaloOrPoorMansTreeManager(copy(P.tree_config), 3)
 end
 
 """
