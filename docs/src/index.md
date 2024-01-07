@@ -51,11 +51,15 @@ To add or change the default configuration of the simulations, refer to the
 [config documentation](https://juliacosmosims.gitlab.io/CosmoReaderBase.jl/dev/configutils/).
 For example, to modify the properties of the particles, halos, and subhalos, do the following:
 ```julia
+using CosmoReaderBase.ConfigManager
+
 sim = CosmoBox("/dir/to/simulation")
 pconfig = sim.config.particle_config
+
 add_property!(pconfig, "NEWPROP", (h -> 1e10 / h.h0, u"Msun"), :newprop, :NEWPROP, :np)
-add_identifier!(pconfig, "MASS", :my_mass)
+add_identifier!(pconfig, "MASS", :my_mass) # now MASS can also be read out with :my_mass
 delete!(pconfig, "TEMP")
+set_units!(pconfig, "POS", (nothing, u"kpc")) # nothing could also be a function taking h
 
 # halo and subhalo configuration objects
 hconfig = sim.config.halo_config
