@@ -60,6 +60,8 @@ add_property!(pconfig, "NEWPROP", (h -> 1e10 / h.h0, u"Msun"), :newprop, :NEWPRO
 add_identifier!(pconfig, "MASS", :my_mass) # now MASS can also be read out with :my_mass
 delete!(pconfig, "TEMP")
 set_units!(pconfig, "POS", (nothing, u"kpc")) # nothing could also be a function taking h
+set_rownames!(pconfig, "Zs", (:H, :He, :Fe, :Ej)) # customize row names
+set_rownames!(pconfig, "Zs", nothing) # or remove NamedRowArrays functionality
 
 # halo and subhalo configuration objects
 hconfig = sim.config.halo_config
