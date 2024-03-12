@@ -1,6 +1,6 @@
 module CASTSims
 
-using Formatting
+using Format
 using GadgetReader
 using Memoize
 
