@@ -72,7 +72,7 @@ add_property!(c, "NE", numdensity, -3, :ne, :ElectronAbundance, :NE)
 add_property!(c, "NH", numdensity, -3, :nh, :NeutralHydrogenAbundance, :NH)
 add_property!(c, "HSML", pos, 1, :hsml, :StellarHsml, :HSML)
 add_property!(c, "SFR", sfr, :sfr, :StarFormationRate, :SFR)
-add_property!(c, "AGE", none, :a_form, :GFM_StellarFormationTime, :StellarFormationTime, :BH_FormationTime, :FormationTime, :AGE)
+add_property!(c, "AGE", none, :a_form, :GFM_StellarFormationTime, :StellarFormationTime, :BH_FormationTime, :FormationTime, :AGE) # note that this is changed for isolated simulations, see get_config(box::IsolatedBoxParams) in getters.jl
 add_property!(c, "HSMS", pos, 1, :hsms, :ChemicalSpreading, :HSMS)
 add_property!(c, "ACRS", (nothing, nothing), :acrs, :ACRS) # unclear units
 add_property!(c, "BHMA", mass, :bhma, :BH_Mass, :BHMA)

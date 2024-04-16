@@ -17,12 +17,13 @@ Return a configuration object from the parameters.
 - `centered_around_zero=true`: whether the coordinates are centered around the origin `[0, 0, 0]`. If `false`,
   it is assumed that the origin is the lower leftmost corner of the box (as for non-zoom simulations)
 """
-@memoize function get_config(box::CosmoBoxParams; kwargs...)
+@memoize function get_config(box::CosmoBoxParams; format=GadgetFormat2(), kwargs...)
     GadgetReaderConfig(
         box.name,
         true,
         false,
         true,
+        format,
         copy(P.particle_types),
         copy(P.particle_config),
         copy(P.halo_config),
@@ -33,12 +34,13 @@ Return a configuration object from the parameters.
     )
 end
 
-@memoize function get_config(box::ZoomBoxParams; centered_around_zero=true, kwargs...)
+@memoize function get_config(box::ZoomBoxParams; centered_around_zero=true, format=GadgetFormat2(), kwargs...)
     GadgetReaderConfig(
         box.name,
         true,
         centered_around_zero,
         true,
+        format,
         copy(P.particle_zoom_types),
         copy(P.particle_config),
         copy(P.halo_config),
@@ -49,12 +51,13 @@ end
     )
 end
 
-@memoize function get_config(box::IsolatedBoxParams; centered_around_zero=true, kwargs...)
-    GadgetReaderConfig(
+@memoize function get_config(box::IsolatedBoxParams; centered_around_zero=true, format=GadgetFormat2(), kwargs...)
+    config = GadgetReaderConfig(
         box.name,
         false,
         centered_around_zero,
         false,
+        format,
         copy(P.particle_isolated_types),
         copy(P.particle_config),
         copy(P.halo_config),
@@ -63,6 +66,13 @@ end
         _mergertree_manager(),
         GadgetReader.GadgetCache(box.cachedir),
     )
+
+    # correct age property for isolated simulations
+    pconfig = config.particle_config
+    delete!(pconfig, "AGE")
+    CosmoReaderBase.ConfigManager.add_property!(pconfig, "AGE", P.simtime, :t_form, :GFM_StellarFormationTime, :StellarFormationTime, :BH_FormationTime, :FormationTime, :AGE)
+
+    return config
 end
 
 """
@@ -95,6 +105,7 @@ The simulation object is created with the following default properties:
   defined Dicts or configuration objects can be modified after loading the box.
 
 # Keyword Arguments
+- `format=GadgetFormat2()`: Gadget format that the snapshots are saved in
 - `snapdirprefix="snapdir_"`: prefix for snapshot directories
 - `snapprefix="snap_"`: prefix for snapshot files
 - `subdirprefix="groups_"`: prefix for SubFind directories
@@ -113,6 +124,7 @@ usage with the Peano-Hilbert keys, which are shifted relative to the box corners
 three directions.
 
 # Keyword Arguments
+- `format=GadgetFormat2()`: Gadget format that the snapshots are saved in
 - `snapdirprefix="snapdir_"`: prefix for snapshot directories
 - `snapprefix="snap_"`: prefix for snapshot files
 - `subdirprefix="groups_"`: prefix for SubFind directories
@@ -132,6 +144,7 @@ The properties are the same as for [`CosmoBox`](@ref), except that `isperiodic=f
 `is_cosmological=false`. This is relevant for the simulation time, which is not dependent on redshift.
 
 # Keyword Arguments
+- `format=GadgetFormat2()`: Gadget format that the snapshots are saved in
 - `snapdirprefix="snapdir_"`: prefix for snapshot directories
 - `snapprefix="snap_"`: prefix for snapshot files
 - `subdirprefix="groups_"`: prefix for SubFind directories
