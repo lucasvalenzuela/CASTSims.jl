@@ -50,10 +50,12 @@ vel = (h -> sqrt(h.z + 1), u"km/s")
 spin = (nothing, u"kpc*km/s") # check units
 energy = (nothing, nothing) # check units
 density = (h -> 1e10 * h.h0^2, u"Msun/kpc^3")
-numdensity = (convert_numdensity, u"cm^-3")
-sfr = (nothing, u"Msun/yr") # check units
+# numdensity = (h -> h.h0^3, u"kpc^-3") # TODO: check for what convert_numdensity above is needed
+numdensity = (nothing, nothing) # TODO: what should be the default here?
+sfr = (nothing, u"Msun/yr")
 temp = (nothing, u"K")
 mag = (nothing, nothing) # check units
+bh_accretionrate = (h -> 10.22712165045695, u"Msun/yr") # 1e10*u"km*yr/(kpc*s)" |> NoUnits # TODO: check if 364.25 or 365.25 days per year for conversion
 none = (nothing, nothing)
 
 # TODO: check if this is correct
@@ -76,9 +78,9 @@ add_property!(c, "AGE", none, :a_form, :GFM_StellarFormationTime, :StellarFormat
 add_property!(c, "HSMS", pos, 1, :hsms, :ChemicalSpreading, :HSMS)
 add_property!(c, "ACRS", (nothing, nothing), :acrs, :ACRS) # unclear units
 add_property!(c, "BHMA", mass, :bhma, :BH_Mass, :BHMA)
-add_property!(c, "BHMD", (nothing, nothing), :bhmd, :BH_Mdot, :BHMD) # accretion rate?
+add_property!(c, "BHMD", bh_accretionrate, :bhmd, :BH_Mdot, :BHMD)
 add_property!(c, "BHPC", none, :bhpc, :BH_Progs, :BHPC)
-add_property!(c, "ACRB", pos, 1, :acrb, :BH_SphereOFInfluence, :ACRB) # test if actually distance
+add_property!(c, "ACRB", pos, 1, :acrb, :BH_SphereOFInfluence, :ACRB) # test if actually comoving distance
 add_property!(c, "POT", (nothing, nothing), :pot, :Potential, :POT) # potential?
 add_property!(c, "PHID", (nothing, nothing), :phid, :Potentialdot, :PHID) # dPotential/dt?
 add_property!(c, "ABVC", (nothing, nothing), :abvc, :ArtificialBulkViscosityConstant, :ABVC) # viscosity constant?
