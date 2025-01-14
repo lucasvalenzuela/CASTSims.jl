@@ -118,7 +118,7 @@ add_property!(c, "M25K", mass, :m25k, :Group_M_Crit2500, :M_Crit2500, :M25K, :m2
 add_property!(c, "R25K", pos, 1, :r25k, :Group_R_Crit2500, :R_Crit2500, :R25K, :r2500cri)
 add_property!(c, "MGAS", mass, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :mgas, :Group_M_Gas, :M_Gas, :MGAS)
 add_property!(c, "MSTR", mass, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :mstr, :Group_M_Stars, :M_Stars, :MSTR, :mstar)
-add_property!(c, "TGAS", (nothing, nothing), (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :tgas, :Group_T_Gas, :T_Gas, :TGAS) # [KeV]?
+add_property!(c, "TGAS", (nothing, u"keV"), (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :tgas, :Group_T_Gas, :T_Gas, :TGAS)
 add_property!(c, "LGAS", (1e37, u"J/s"), (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :lgas, :Group_L_Gas, :L_Gas, :LGAS) # 1e44 erg/s
 add_property!(c, "YGAS", none, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :ygas, :Group_Y_Gas, :Y_Gas, :YGAS)
 add_property!(c, "NCON", none, :ncon, :Group_N_Contaminating, :N_Contaminating, :NCON)
@@ -135,7 +135,7 @@ add_property!(c, "MSUB", mass, :msub, :SubhaloMass, :Mass, :MSUB)
 add_property!(c, "SPOS", pos, 1, :pos, :SubhaloPos, :SubhaloPosition, :Position, :SPOS)
 add_property!(c, "SVEL", (h -> 1 + h.z, u"km/s"), 1, :vel, :SubhaloVel, :SubhaloVelocity, :Velocity, :SVEL) # saved in physical units
 add_property!(c, "SCM", pos, 1, :scm, :SubhaloCM, :SubhaloCenterOfMass, :CenterOfMass, :SCM)
-add_property!(c, "SPIN", spin, :spin, :SubhaloSpin, :SPIN) # test if actually spin
+add_property!(c, "SPIN", spin, :spin, :SubhaloSpin, :SPIN) # TODO: test if actually spin and how it scales with comoving vs. physical
 add_property!(c, "DSUB", vel, 1, :dsub, :SubhaloVelDisp, :SubhaloVelocityDispersion, :VelDisp, :VelocityDispersion, :DSUB) # TODO: find out if dsub is km/s and not with weird sqrt factor
 add_property!(c, "VMAX", vel, 1, :vmax, :SubhaloVmax, :Vmax, :VMAX)
 add_property!(c, "RMAX", pos, 1, :rmax, :SubhaloVmaxRad, :VmaxRad, :RMAX)
