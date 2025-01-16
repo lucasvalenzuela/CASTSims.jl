@@ -119,7 +119,7 @@ add_property!(c, "R25K", pos, 1, :r25k, :Group_R_Crit2500, :R_Crit2500, :R25K, :
 add_property!(c, "MGAS", mass, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :mgas, :Group_M_Gas, :M_Gas, :MGAS)
 add_property!(c, "MSTR", mass, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :mstr, :Group_M_Stars, :M_Stars, :MSTR, :mstar)
 add_property!(c, "TGAS", (nothing, u"keV"), (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :tgas, :Group_T_Gas, :T_Gas, :TGAS)
-add_property!(c, "LGAS", (1e37, u"J/s"), (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :lgas, :Group_L_Gas, :L_Gas, :LGAS) # 1e44 erg/s
+add_property!(c, "LGAS", (h -> 1e37, u"J/s"), (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :lgas, :Group_L_Gas, :L_Gas, :LGAS) # 1e44 erg/s
 add_property!(c, "YGAS", none, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :ygas, :Group_Y_Gas, :Y_Gas, :YGAS)
 add_property!(c, "NCON", none, :ncon, :Group_N_Contaminating, :N_Contaminating, :NCON)
 add_property!(c, "MCON", mass, :mcon, :Group_M_Contaminating, :M_Contaminating, :MCON)
