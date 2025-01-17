@@ -1,5 +1,6 @@
 module CASTSims
 
+using CosmoReaderBase.ConfigManager
 using Format
 using GadgetReader
 using Memoize

@@ -18,7 +18,7 @@ Return a configuration object from the parameters.
   it is assumed that the origin is the lower leftmost corner of the box (as for non-zoom simulations)
 """
 @memoize function get_config(box::CosmoBoxParams; format=GadgetFormat2(), kwargs...)
-    GadgetReaderConfig(
+    config = GadgetReaderConfig(
         box.name,
         true,
         false,
@@ -32,10 +32,12 @@ Return a configuration object from the parameters.
         _mergertree_manager(),
         GadgetReader.GadgetCache(box.cachedir),
     )
+    add_metals!(config.particle_config, box.dir)
+    return config
 end
 
 @memoize function get_config(box::ZoomBoxParams; centered_around_zero=true, format=GadgetFormat2(), kwargs...)
-    GadgetReaderConfig(
+    config = GadgetReaderConfig(
         box.name,
         true,
         centered_around_zero,
@@ -49,6 +51,8 @@ end
         _mergertree_manager(),
         GadgetReader.GadgetCache(box.cachedir),
     )
+    add_metals!(config.particle_config, box.dir)
+    return config
 end
 
 @memoize function get_config(box::IsolatedBoxParams; centered_around_zero=true, format=GadgetFormat2(), kwargs...)
@@ -71,8 +75,21 @@ end
     pconfig = config.particle_config
     delete!(pconfig, "AGE")
     CosmoReaderBase.ConfigManager.add_property!(pconfig, "AGE", P.simtime, :t_form, :GFM_StellarFormationTime, :StellarFormationTime, :BH_FormationTime, :FormationTime, :AGE)
+    add_metals!(config.particle_config, box.dir)
 
     return config
+end
+
+function add_metals!(pconfig, dir)
+    file = joinpath(dir, "metals.dat")
+    isfile(file) || return pconfig
+    
+    elements = readlines(file)
+    last(elements) == "H" && pop!(elements) # remove H if last element
+
+    set_rownames!(pconfig, "Zs", Tuple(Symbol(e) for e in elements))
+
+    return pconfig
 end
 
 """
