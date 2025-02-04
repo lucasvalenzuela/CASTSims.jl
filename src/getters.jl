@@ -82,9 +82,19 @@ end
 
 function add_metals!(pconfig, dir)
     file = joinpath(dir, "metals.dat")
-    isfile(file) || return pconfig
-    
-    elements = readlines(file)
+    filegz = joinpath(dir, "metals.dat.gz")
+
+    if isfile(file)
+        f = open(file, "r")
+    elseif isfile(filegz)
+        f = GZip.open(filegz)
+    else
+        return pconfig
+    end
+
+    elements = readlines(f)
+    close(f)
+
     last(elements) == "H" && pop!(elements) # remove H if last element
 
     set_rownames!(pconfig, "Zs", Tuple(Symbol(e) for e in elements))

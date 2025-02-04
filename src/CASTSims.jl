@@ -3,6 +3,7 @@ module CASTSims
 using CosmoReaderBase.ConfigManager
 using Format
 using GadgetReader
+using GZip
 using Memoize
 
 include("boxes.jl")
