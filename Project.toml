@@ -1,7 +1,7 @@
 name = "CASTSims"
 uuid = "e20c3b9b-3261-4137-b639-6371d8a53a45"
 authors = ["Lucas Valenzuela"]
-version = "0.1.14"
+version = "0.1.15"
 
 [deps]
 CosmoReaderBase = "6579406a-6dd7-4184-8517-ba945250c43d"
