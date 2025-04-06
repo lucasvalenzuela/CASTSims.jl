@@ -132,13 +132,14 @@ The simulation object is created with the following default properties:
   defined Dicts or configuration objects can be modified after loading the box.
 
 # Keyword Arguments
+- `cachedir=nothing`: cache directory for the simulation, e.g. for PoorMansTrees
 - `format=GadgetFormat2()`: Gadget format that the snapshots are saved in
 - `snapdirprefix="snapdir_"`: prefix for snapshot directories
 - `snapprefix="snap_"`: prefix for snapshot files
 - `subdirprefix="groups_"`: prefix for SubFind directories
 - `subprefix="sub_"`: prefix for SubFind files
 """
-@memoize CosmoBox(name, dir; kwargs...) = get_box(CosmoBoxParams(name, dir); kwargs...)
+@memoize CosmoBox(name, dir; cachedir=nothing, kwargs...) = get_box(CosmoBoxParams(name, dir, cachedir); kwargs...)
 CosmoBox(dir; kwargs...) = CosmoBox("Generic Cosmo Box", dir; kwargs...)
 
 """
@@ -151,6 +152,7 @@ usage with the Peano-Hilbert keys, which are shifted relative to the box corners
 three directions.
 
 # Keyword Arguments
+- `cachedir=nothing`: cache directory for the simulation, e.g. for PoorMansTrees
 - `format=GadgetFormat2()`: Gadget format that the snapshots are saved in
 - `snapdirprefix="snapdir_"`: prefix for snapshot directories
 - `snapprefix="snap_"`: prefix for snapshot files
@@ -159,7 +161,7 @@ three directions.
 - `centered_around_zero=true`: whether the coordinates are centered around the origin `[0, 0, 0]`. If `false`,
   it is assumed that the origin is the lower leftmost corner of the box (as for non-zoom simulations)
 """
-@memoize ZoomBox(name, dir; kwargs...) = get_box(ZoomBoxParams(name, dir); kwargs...)
+@memoize ZoomBox(name, dir; cachedir=nothing, kwargs...) = get_box(ZoomBoxParams(name, dir, cachedir); kwargs...)
 ZoomBox(dir; kwargs...) = ZoomBox("Generic Zoom Box", dir; kwargs...)
 
 """
@@ -171,6 +173,7 @@ The properties are the same as for [`CosmoBox`](@ref), except that `isperiodic=f
 `is_cosmological=false`. This is relevant for the simulation time, which is not dependent on redshift.
 
 # Keyword Arguments
+- `cachedir=nothing`: cache directory for the simulation, e.g. for PoorMansTrees
 - `format=GadgetFormat2()`: Gadget format that the snapshots are saved in
 - `snapdirprefix="snapdir_"`: prefix for snapshot directories
 - `snapprefix="snap_"`: prefix for snapshot files
@@ -179,7 +182,7 @@ The properties are the same as for [`CosmoBox`](@ref), except that `isperiodic=f
 - `centered_around_zero=true`: whether the coordinates are centered around the origin `[0, 0, 0]`. If `false`,
   it is assumed that the origin is the lower leftmost corner of the box (as for non-isolated simulations)
 """
-@memoize IsolatedBox(name, dir; kwargs...) = get_box(IsolatedBoxParams(name, dir); kwargs...)
+@memoize IsolatedBox(name, dir; cachedir=nothing, kwargs...) = get_box(IsolatedBoxParams(name, dir, cachedir); kwargs...)
 IsolatedBox(dir; kwargs...) = IsolatedBox("Generic Isolated Box", dir; kwargs...)
 
 """
