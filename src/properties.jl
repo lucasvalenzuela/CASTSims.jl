@@ -36,7 +36,7 @@ function convert_numdensity(h)
     n2ne = (xH + 0.5(1 - xH)) / (2xH + 0.75(1 - xH))
 
     # mean molecular weight in hydrogen mass
-    μ = 4 / (5xH + 3) 
+    μ = 4 / (5xH + 3)
 
     factor = n2ne / (μ * ustrip(u"Msun", u"mp"))
 
@@ -74,7 +74,17 @@ add_property!(c, "NE", numdensity, -3, :ne, :ElectronAbundance, :NE)
 add_property!(c, "NH", numdensity, -3, :nh, :NeutralHydrogenAbundance, :NH)
 add_property!(c, "HSML", pos, 1, :hsml, :StellarHsml, :HSML)
 add_property!(c, "SFR", sfr, :sfr, :StarFormationRate, :SFR)
-add_property!(c, "AGE", none, :a_form, :GFM_StellarFormationTime, :StellarFormationTime, :BH_FormationTime, :FormationTime, :AGE) # note that this is changed for isolated simulations, see get_config(box::IsolatedBoxParams) in getters.jl
+add_property!(
+    c,
+    "AGE",
+    none,
+    :a_form,
+    :GFM_StellarFormationTime,
+    :StellarFormationTime,
+    :BH_FormationTime,
+    :FormationTime,
+    :AGE,
+) # note that this is changed for isolated simulations, see get_config(box::IsolatedBoxParams) in getters.jl
 add_property!(c, "HSMS", pos, 1, :hsms, :ChemicalSpreading, :HSMS)
 add_property!(c, "ACRS", (nothing, nothing), :acrs, :ACRS) # unclear units
 add_property!(c, "BHMA", mass, :bhma, :BH_Mass, :BHMA)
@@ -88,7 +98,16 @@ add_property!(c, "VRMS", vel, 1, :vrms, :RMS_Velocity, :VRMS)
 add_property!(c, "VBLK", vel, 1, :vblk, :MeanBulkVelocity, :VBLK)
 add_property!(c, "TNGB", none, :tngb, :TrueNumberOfNeighbors, :TNGB)
 add_property!(c, "iM", mass, :im, :GFM_InitialMass, :InitialMass, :iM)
-add_property!(c, "Zs", mass, (:He, :C, :Ca, :O, :N, :Ne, :Mg, :S, :Si, :Fe, :Ej), :zs, :GFM_Metals, :Metals, :Zs)
+add_property!(
+    c,
+    "Zs",
+    mass,
+    (:He, :C, :Ca, :O, :N, :Ne, :Mg, :S, :Si, :Fe, :Ej),
+    :zs,
+    :GFM_Metals,
+    :Metals,
+    :Zs,
+)
 add_property!(c, "CLDX", none, :cldx, :ColdFraction, :CLDX)
 add_property!(c, "HOTT", temp, :hott, :HotTemperature, :HOTT)
 add_property!(c, "TEMP", temp, :temp, :Temperature, :TEMP)
@@ -117,9 +136,37 @@ add_property!(c, "R5CC", pos, 1, :r5cc, :Group_R_Crit500, :R_Crit500, :R5CC, :r5
 add_property!(c, "M25K", mass, :m25k, :Group_M_Crit2500, :M_Crit2500, :M25K, :m2500cri)
 add_property!(c, "R25K", pos, 1, :r25k, :Group_R_Crit2500, :R_Crit2500, :R25K, :r2500cri)
 add_property!(c, "MGAS", mass, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :mgas, :Group_M_Gas, :M_Gas, :MGAS)
-add_property!(c, "MSTR", mass, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :mstr, :Group_M_Stars, :M_Stars, :MSTR, :mstar)
-add_property!(c, "TGAS", (nothing, u"keV"), (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :tgas, :Group_T_Gas, :T_Gas, :TGAS)
-add_property!(c, "LGAS", (h -> 1e37, u"J/s"), (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :lgas, :Group_L_Gas, :L_Gas, :LGAS) # 1e44 erg/s
+add_property!(
+    c,
+    "MSTR",
+    mass,
+    (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k),
+    :mstr,
+    :Group_M_Stars,
+    :M_Stars,
+    :MSTR,
+    :mstar,
+)
+add_property!(
+    c,
+    "TGAS",
+    (nothing, u"keV"),
+    (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k),
+    :tgas,
+    :Group_T_Gas,
+    :T_Gas,
+    :TGAS,
+)
+add_property!(
+    c,
+    "LGAS",
+    (h -> 1e37, u"J/s"),
+    (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k),
+    :lgas,
+    :Group_L_Gas,
+    :L_Gas,
+    :LGAS,
+) # 1e44 erg/s
 add_property!(c, "YGAS", none, (:rvir, :rmea, :r500, :rcri, :r5cc, :r25k), :ygas, :Group_Y_Gas, :Y_Gas, :YGAS)
 add_property!(c, "NCON", none, :ncon, :Group_N_Contaminating, :N_Contaminating, :NCON)
 add_property!(c, "MCON", mass, :mcon, :Group_M_Contaminating, :M_Contaminating, :MCON)
@@ -136,23 +183,103 @@ add_property!(c, "SPOS", pos, 1, :pos, :SubhaloPos, :SubhaloPosition, :Position,
 add_property!(c, "SVEL", (h -> 1 + h.z, u"km/s"), 1, :vel, :SubhaloVel, :SubhaloVelocity, :Velocity, :SVEL) # saved in physical units
 add_property!(c, "SCM", pos, 1, :scm, :SubhaloCM, :SubhaloCenterOfMass, :CenterOfMass, :SCM)
 add_property!(c, "SPIN", spin, :spin, :SubhaloSpin, :SPIN) # TODO: test if actually spin and how it scales with comoving vs. physical
-add_property!(c, "DSUB", vel, 1, :dsub, :SubhaloVelDisp, :SubhaloVelocityDispersion, :VelDisp, :VelocityDispersion, :DSUB) # TODO: find out if dsub is km/s and not with weird sqrt factor
+add_property!(
+    c,
+    "DSUB",
+    vel,
+    1,
+    :dsub,
+    :SubhaloVelDisp,
+    :SubhaloVelocityDispersion,
+    :VelDisp,
+    :VelocityDispersion,
+    :DSUB,
+) # TODO: find out if dsub is km/s and not with weird sqrt factor
 add_property!(c, "VMAX", vel, 1, :vmax, :SubhaloVmax, :Vmax, :VMAX)
 add_property!(c, "RMAX", pos, 1, :rmax, :SubhaloVmaxRad, :VmaxRad, :RMAX)
 add_property!(c, "RHMS", pos, 1, :rhms, :SubhaloHalfmassRad, :HalfmassRad, :RHMS)
 add_property!(c, "SHMR", pos, 1, :shmr, :SubhaloHalfmassRadStars, :HalfmassRadStars, :SHMR)
-add_property!(c, "REFF", (h -> (1 + h.z) / h.h0, u"kpc"), 1, :reff, :SubhaloEffectiveRadius, :SubhaloEffRad, :EffectiveRadius, :EffRad, :REFF) # saved in physical units
+add_property!(
+    c,
+    "REFF",
+    (h -> (1 + h.z) / h.h0, u"kpc"),
+    1,
+    :reff,
+    :SubhaloEffectiveRadius,
+    :SubhaloEffRad,
+    :EffectiveRadius,
+    :EffRad,
+    :REFF,
+) # saved in physical units
 add_property!(c, "MBID", none, :mbid, :SubhaloIDMostbound, :IDMostbound, :MBID)
 add_property!(c, "GRNR", none, :grnr, :SubhaloGrNr, :GrNr, :SubhaloGroupNumber, :GroupNumber, :GRNR)
-add_property!(c, "SMST", mass, (:gas, :dm, :bound1, :bound2, :stars, :bh), :smst, :SubhaloMassType, :MassType, :SMST)
-add_property!(c, "SLUM", mag, (:u, :V, :g, :r, :i, :z, :Y, :J, :H, :K, :L, :M), :slum, :SubhaloStellarPhotometrics, :StellarPhotometrics, :SubhaloStellarPhotometricsRest, :StellarPhotometricsRest, :SLUM)
-add_property!(c, "SLAT", mag, (:u, :V, :g, :r, :i, :z, :Y, :J, :H, :K, :L, :M), :slat, :SubhaloStellarPhotometricsObs, :StellarPhotometricsObs, :SLAT)
-add_property!(c, "SLOB", mag, (:u, :V, :g, :r, :i, :z, :Y, :J, :H, :K, :L, :M), :slob, :SubhaloStellarPhotometricsDust, :StellarPhotometricsDust, :SubhaloStellarPhotometricsDustRest, :StellarPhotometricsDustRest, :SLOB)
+add_property!(
+    c,
+    "SMST",
+    mass,
+    (:gas, :dm, :bound1, :bound2, :stars, :bh),
+    :smst,
+    :SubhaloMassType,
+    :MassType,
+    :SMST,
+)
+add_property!(
+    c,
+    "SLUM",
+    mag,
+    (:u, :V, :g, :r, :i, :z, :Y, :J, :H, :K, :L, :M),
+    :slum,
+    :SubhaloStellarPhotometrics,
+    :StellarPhotometrics,
+    :SubhaloStellarPhotometricsRest,
+    :StellarPhotometricsRest,
+    :SLUM,
+)
+add_property!(
+    c,
+    "SLAT",
+    mag,
+    (:u, :V, :g, :r, :i, :z, :Y, :J, :H, :K, :L, :M),
+    :slat,
+    :SubhaloStellarPhotometricsObs,
+    :StellarPhotometricsObs,
+    :SLAT,
+)
+add_property!(
+    c,
+    "SLOB",
+    mag,
+    (:u, :V, :g, :r, :i, :z, :Y, :J, :H, :K, :L, :M),
+    :slob,
+    :SubhaloStellarPhotometricsDust,
+    :StellarPhotometricsDust,
+    :SubhaloStellarPhotometricsDustRest,
+    :StellarPhotometricsDustRest,
+    :SLOB,
+)
 add_property!(c, "DUST", (nothing, nothing), :dust, :SubhaloDust, :Dust, :DUST) # unclear units
 add_property!(c, "SAGE", none, :sage, :SubhaloStarAge, :StarAge, :SubhaloStellarAge, :StellarAge, :SAGE)
-add_property!(c, "SZ", none, :sz, :SubhaloStarMetallicity, :StarMetallicity, :SubhaloStellarMetallicity, :StellarMetallicity, :SZ) # unclear if actually stellar metallicity or gas metallicity
+add_property!(
+    c,
+    "SZ",
+    none,
+    :sz,
+    :SubhaloStarMetallicity,
+    :StarMetallicity,
+    :SubhaloStellarMetallicity,
+    :StellarMetallicity,
+    :SZ,
+) # unclear if actually stellar metallicity or gas metallicity
 add_property!(c, "SSFR", sfr, :sfr, :SubhaloSFR, :SSFR, :SFR)
-add_property!(c, "SANG", (nothing, u"kpc*km/s"), :sang, :SubhaloSpecificAngularMomentum, :SpecificAngularMomentum, :SANG)
+add_property!(
+    c,
+    "SANG",
+    (nothing, u"kpc*km/s"),
+    :sang,
+    :SubhaloSpecificAngularMomentum,
+    :SpecificAngularMomentum,
+    :SANG,
+)
 
 # big groups: M > 10^14 M⊙
 bighalo_config = PropertyConfig{String}()
@@ -164,10 +291,48 @@ add_property!(c, "BGRA", pos, 1, :bgra, :BigGroupRad, :Rad, :Radius, :BGRA, :bgr
 
 tree_config = PropertyConfig{Symbol}()
 c = tree_config
-add_property!(c, :m_mean200, mass, :m200, :mmea, :Group_M_Mean200, :M_Mean200, :Group_M_Mean, :M_Mean, :M200, :MMEA, :m_mean200)
+add_property!(
+    c,
+    :m_mean200,
+    mass,
+    :m200,
+    :mmea,
+    :Group_M_Mean200,
+    :M_Mean200,
+    :Group_M_Mean,
+    :M_Mean,
+    :M200,
+    :MMEA,
+    :m_mean200,
+)
 add_property!(c, :m_crit200, mass, :mcri, :Group_M_Crit200, :M_Crit200, :MCRI, :m200cri, :m_crit200)
-add_property!(c, :m_tophat, mass, :mtop, :mvir, :Group_M_TopHat200, :M_TopHat200, :Group_M_Virial, :M_Virial, :MTOP, :MVIR, :m_tophat)
-add_property!(c, :veldisp, vel, 1, :dsub, :SubhaloVelDisp, :SubhaloVelocityDispersion, :VelDisp, :VelocityDispersion, :DSUB, :veldisp) # TODO: find out if dsub is km/s and not with weird sqrt factor
+add_property!(
+    c,
+    :m_tophat,
+    mass,
+    :mtop,
+    :mvir,
+    :Group_M_TopHat200,
+    :M_TopHat200,
+    :Group_M_Virial,
+    :M_Virial,
+    :MTOP,
+    :MVIR,
+    :m_tophat,
+)
+add_property!(
+    c,
+    :veldisp,
+    vel,
+    1,
+    :dsub,
+    :SubhaloVelDisp,
+    :SubhaloVelocityDispersion,
+    :VelDisp,
+    :VelocityDispersion,
+    :DSUB,
+    :veldisp,
+) # TODO: find out if dsub is km/s and not with weird sqrt factor
 add_property!(c, :most_bound_id, none, :mbid, :SubhaloIDMostbound, :IDMostbound, :MBID, :most_bound_id)
 add_property!(c, :subhalf_mass, pos, 1, :rhms, :SubhaloHalfmassRad, :HalfmassRad, :RHMS, :subhalf_mass)
 add_property!(c, :submasstab, mass, :smst, :SubhaloMassType, :MassType, :SMST, :submasstab)

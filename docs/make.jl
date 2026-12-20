@@ -16,9 +16,7 @@ makedocs(;
         canonical="https://lucasvalenzuela.github.io/CASTSims.jl",
         assets=String[],
     ),
-    pages=[
-        "Home" => "index.md",
-    ],
+    pages=["Home" => "index.md"],
 )
 
 deploydocs(; repo="github.com/lucasvalenzuela/CASTSims.jl", devbranch="main")
