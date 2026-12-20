@@ -54,7 +54,8 @@ ENV["MAGNETICUM_DIR"] = "/path/to/Magneticum"
 ENV["MAGNETICUM_CACHE_DIR"] = "/path/to/cache"
 ```
 See [`CASTSims.get_magneticum_dir`](@ref) and [`CASTSims.get_cache_dir`](@ref) for the directories that are looked
-for otherwise.
+for otherwise. Call [`CASTSims.clear_boxes!`](@ref) after changing the variables in a session, so that
+boxes that were already created are created again with the new directories.
 
 To create the simulation of a box with other keyword arguments, e.g., another directory for its auxiliary files,
 pass the directory of the box, [`CASTSims.box_dir`](@ref), to `GadgetSimulation`:
