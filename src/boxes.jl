@@ -144,8 +144,8 @@ function box_params(box::Symbol, vals::NamedTuple)
         ),
     )
     (; Ωm, Ωb, σ8, h, postfix) = vals
-    digits(n, x) = Printf.format(Printf.Format("%.$(n)f"), x)
-    name = join(("mr", digits(3, Ωm), digits(4, Ωb), digits(3, σ8), digits(3, h)), "_")
+    fixed(n, x) = Printf.format(Printf.Format("%.$(n)f"), x)
+    name = join(("mr", fixed(3, Ωm), fixed(4, Ωb), fixed(3, σ8), fixed(3, h)), "_")
     isempty(postfix) || (name *= "_$postfix")
     return BoxParams("Box1 (mr,paramtest)", "Box1a/$name")
 end
