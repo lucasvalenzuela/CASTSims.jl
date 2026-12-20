@@ -5,12 +5,10 @@ version = "0.1.16"
 
 [deps]
 GadgetReader = "4205221d-1450-4d3d-a9ef-d63f09db1551"
-Memoize = "c03570c3-d221-55d1-a50c-7939bbd78826"
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 
 [compat]
 GadgetReader = "0.6.1"
-Memoize = "0.4"
 Printf = "1"
 julia = "1.12"
 

@@ -1,7 +1,6 @@
 module CASTSims
 
 using GadgetReader: GadgetSimulation
-using Memoize: @memoize
 using Printf: Printf
 
 include("boxes.jl")
