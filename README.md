@@ -5,6 +5,22 @@
 [![Coverage](https://gitlab.com/juliacosmosims/CASTSims.jl/badges/main/coverage.svg)](https://gitlab.com/juliacosmosims/CASTSims.jl/commits/main)
 [![Coverage](https://codecov.io/gh/juliacosmosims/CASTSims.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/juliacosmosims/CASTSims.jl)
 
+## Installation
+
+This package is available through the public registry
+[CosmoAnalysisRegistry](https://github.com/lucasvalenzuela/CosmoAnalysisRegistry). Add the registry
+once per Julia installation, together with the General registry, which provides the dependencies:
+```julia
+using Pkg
+Pkg.Registry.add("General")
+Pkg.Registry.add(url="https://github.com/lucasvalenzuela/CosmoAnalysisRegistry")
+```
+
+The package requires Julia 1.12 or newer and can then be installed with:
+```julia
+Pkg.add("CASTSims")
+```
+
 ## Quick Start
 
 To set up any of the Magneticum boxes, simply call one of the `Box` functions:
