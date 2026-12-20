@@ -58,21 +58,6 @@ end
 
 CosmoBoxParams(name, dir) = CosmoBoxParams(name, dir, nothing)
 
-struct ZoomBoxParams <: GadgetBoxParams
-    name::String
-    dir::String
-    cachedir::Union{Nothing,String}
-end
-
-ZoomBoxParams(name, dir) = ZoomBoxParams(name, dir, nothing)
-
-struct IsolatedBoxParams <: GadgetBoxParams
-    name::String
-    dir::String
-    cachedir::Union{Nothing,String}
-end
-
-IsolatedBoxParams(name, dir) = IsolatedBoxParams(name, dir, nothing)
 
 
 function _get_paths(reldir)
