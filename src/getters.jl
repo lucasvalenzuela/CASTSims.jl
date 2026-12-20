@@ -111,8 +111,10 @@ Box2b(res=:hr, type=:bao) = get_box(box_params(:Box2b, res, type))
     Box3(res=:hr, type=:bao) -> GadgetSimulation
 
 Returns the Magneticum box Box3 with the resolution `res` and the type `type`, which is `:bao` for the run with
-baryons, `:lisa` for the runs in the directories `hr_lisa` and `uhr_lisa`, and `:dm` for the dark-matter-only run. The available `(res, type)` are `(:hr, :bao)`, `(:hr, :lisa)`, `(:hr, :dm)`, and `(:uhr, :lisa)`, which is
-also returned for `(:uhr, :bao)`.
+baryons, `:lisa` for the runs with the model of black hole accretion and AGN feedback of
+[Steinborn et al. (2015)](https://scixplorer.org/abs/2015MNRAS.448.1504S/abstract), and `:dm` for the
+dark-matter-only run. The available `(res, type)` are `(:hr, :bao)`, `(:hr, :lisa)`, `(:hr, :dm)`, and
+`(:uhr, :lisa)`, which is also returned for `(:uhr, :bao)`.
 
 See [`Box0`](@ref) for where the boxes are read from.
 
