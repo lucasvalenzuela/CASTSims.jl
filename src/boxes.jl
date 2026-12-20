@@ -1,13 +1,16 @@
-const magneticum_dirs = ["/HydroSims/Magneticum/", "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/"]
-const cache_dirs = ["/e/ocean3/Other-Simulations/Magneticum/"]
+# The Magneticum directories at the USM and the LRZ, in the order in which they are looked for.
+const usm_dirs = ["/project/hydrosims/Magneticum/", "/HydroSims/Magneticum/"]
+const magneticum_dirs = [usm_dirs; "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/"]
+const cache_dirs =
+    ["/project/ocean3/Other-Simulations/Magneticum/", "/e/ocean3/Other-Simulations/Magneticum/"]
 
 """
     CASTSims.get_magneticum_dir()
 
 Returns the Magneticum directory used.
 
-Uses `ENV["MAGNETICUM_DIR]` if set, otherwise "/HydroSims/Magneticum/" if available, and otherwise
-"/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/".
+Uses `ENV["MAGNETICUM_DIR"]` if set, and otherwise the first of "/project/hydrosims/Magneticum/",
+"/HydroSims/Magneticum/", and "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/" that exists.
 
 See also [`get_cache_dir`](@ref).
 """
@@ -28,8 +31,8 @@ end
 
 Returns the Magneticum cache directory used.
 
-Uses `ENV["MAGNETICUM_CACHE_DIR]` if set, otherwise "/e/ocean3/Other-Simulations/Magneticum/"
-if available, and otherwise the regular Magneticum directory.
+Uses `ENV["MAGNETICUM_CACHE_DIR"]` if set, otherwise the first of "/project/ocean3/Other-Simulations/Magneticum/"
+and "/e/ocean3/Other-Simulations/Magneticum/" that exists, and otherwise the Magneticum directory.
 
 See also [`get_magneticum_dir`](@ref).
 """
@@ -45,7 +48,7 @@ function get_cache_dir()
     return get_magneticum_dir()
 end
 
-isusm() = isdir(magneticum_dirs[1])
+isusm() = any(isdir, usm_dirs)
 
 
 # The name of a box and its directory relative to the Magneticum directory and the cache directory.
