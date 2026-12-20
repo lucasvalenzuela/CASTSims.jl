@@ -7,10 +7,18 @@ const magneticum_dirs = [
 const cache_dirs =
     ["/project/ocean3/Other-Simulations/Magneticum/", "/e/ocean3/Other-Simulations/Magneticum/"]
 
+# The directory in the environment variable `var`, which has to exist.
+function _env_dir(var)
+    dir = ENV[var]
+    isdir(dir) || error("the environment variable $var is $(repr(dir)), which is not a directory")
+    return dir
+end
+
 """
     CASTSims.get_magneticum_dir()
 
-Returns the directory of the Magneticum boxes: `ENV["MAGNETICUM_DIR"]` if it is set, and otherwise the first of
+Returns the directory of the Magneticum boxes: `ENV["MAGNETICUM_DIR"]` if it is set, which has to be an existing
+directory, and otherwise the first of
 "/project/hydrosims/Magneticum/", "/HydroSims/Magneticum/", and "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/"
 that exists.
 
@@ -18,16 +26,17 @@ See also [`CASTSims.get_cache_dir`](@ref).
 
 # Examples
 ```jldoctest
-julia> withenv("MAGNETICUM_DIR" => "/path/to/Magneticum") do
+julia> CASTSims.get_magneticum_dir() == ENV["MAGNETICUM_DIR"]
+true
+
+julia> withenv("MAGNETICUM_DIR" => "/path/to/nowhere") do
            CASTSims.get_magneticum_dir()
        end
-"/path/to/Magneticum"
+ERROR: the environment variable MAGNETICUM_DIR is "/path/to/nowhere", which is not a directory
 ```
 """
 function get_magneticum_dir()
-    if haskey(ENV, "MAGNETICUM_DIR")
-        return ENV["MAGNETICUM_DIR"]
-    end
+    haskey(ENV, "MAGNETICUM_DIR") && return _env_dir("MAGNETICUM_DIR")
 
     for dir in magneticum_dirs
         isdir(dir) && return dir
@@ -44,22 +53,18 @@ end
 
 Returns the cache directory of the Magneticum boxes, which holds the auxiliary files of the simulations, such as the
 Poor Man's Trees, in the same subdirectories as the boxes in the Magneticum directory. It is
-`ENV["MAGNETICUM_CACHE_DIR"]` if it is set, otherwise the first of "/project/ocean3/Other-Simulations/Magneticum/"
+`ENV["MAGNETICUM_CACHE_DIR"]` if it is set, which has to be an existing directory, otherwise the first of "/project/ocean3/Other-Simulations/Magneticum/"
 and "/e/ocean3/Other-Simulations/Magneticum/" that exists, and otherwise `nothing`, in which case the boxes have no
 directory for auxiliary files.
 
 # Examples
 ```jldoctest
-julia> withenv("MAGNETICUM_CACHE_DIR" => "/path/to/cache") do
-           CASTSims.get_cache_dir()
-       end
-"/path/to/cache"
+julia> CASTSims.get_cache_dir() == ENV["MAGNETICUM_CACHE_DIR"]
+true
 ```
 """
 function get_cache_dir()
-    if haskey(ENV, "MAGNETICUM_CACHE_DIR")
-        return ENV["MAGNETICUM_CACHE_DIR"]
-    end
+    haskey(ENV, "MAGNETICUM_CACHE_DIR") && return _env_dir("MAGNETICUM_CACHE_DIR")
 
     for dir in cache_dirs
         isdir(dir) && return dir
@@ -190,10 +195,8 @@ box with other keyword arguments than the box functions use, pass it to `GadgetS
 
 # Examples
 ```jldoctest
-julia> withenv("MAGNETICUM_DIR" => "/path/to/Magneticum") do
-           CASTSims.box_dir(:Box4, :uhr, :dm)
-       end
-"/path/to/Magneticum/Box4/uhr_dm"
+julia> relpath(CASTSims.box_dir(:Box4, :uhr, :dm), CASTSims.get_magneticum_dir())
+"Box4/uhr_dm"
 
 julia> GadgetSimulation(CASTSims.box_dir(:Box4, :uhr, :dm); name="Box4 (uhr,dm)", auxdir=mktempdir())
 Simulation: Box4 (uhr,dm)

@@ -37,6 +37,16 @@ mkpath(joinpath(CACHEDIR, "Box2", "hr_dm"))
             @test CASTSims.get_magneticum_dir() == MAGDIR
             @test CASTSims.get_cache_dir() == CACHEDIR
         end
+        missingdir = joinpath(ROOT, "missing")
+        withenv("MAGNETICUM_DIR" => missingdir) do
+            @test_throws "MAGNETICUM_DIR is $(repr(missingdir)), which is not a directory" CASTSims.get_magneticum_dir()
+            @test_throws "MAGNETICUM_DIR" get_box1_versions()
+        end
+        withenv("MAGNETICUM_DIR" => MAGDIR, "MAGNETICUM_CACHE_DIR" => missingdir) do
+            CASTSims.clear_boxes!()
+            @test_throws "MAGNETICUM_CACHE_DIR is $(repr(missingdir)), which is not a directory" CASTSims.get_cache_dir()
+            @test_throws "MAGNETICUM_CACHE_DIR" Box2(:hr, :dm)
+        end
         if !any(isdir, CASTSims.cache_dirs)
             withenv("MAGNETICUM_DIR" => MAGDIR, "MAGNETICUM_CACHE_DIR" => nothing) do
                 @test isnothing(CASTSims.get_cache_dir())
