@@ -2,7 +2,7 @@ const magneticum_dirs = ["/HydroSims/Magneticum/", "/dss/dssfs02/pr62go/pr62go-d
 const cache_dirs = ["/e/ocean3/Other-Simulations/Magneticum/"]
 
 """
-    get_magneticum_dir()
+    CASTSims.get_magneticum_dir()
 
 Returns the Magneticum directory used.
 
@@ -24,7 +24,7 @@ function get_magneticum_dir()
 end
 
 """
-    get_cache_dir()
+    CASTSims.get_cache_dir()
 
 Returns the Magneticum cache directory used.
 
@@ -144,3 +144,23 @@ function _get_box1_version_params(name)
     postfix = length(vals) == 5 ? "" : vals[6]
     return (Ωm=v[1], Ωb=v[2], σ8=v[3], h=v[4], postfix)
 end
+
+"""
+    CASTSims.box_dir(box::Symbol, res::Symbol, type::Symbol)
+    CASTSims.box_dir(:Box1, vals::NamedTuple)
+
+Returns the directory of the box `box`, e.g. `:Box4`, with the resolution `res` and the type `type`, or of the
+version of Box1 with the parameters `vals` (see [`get_box1_versions`](@ref)). The arguments are the ones of the box
+functions, e.g. [`Box4`](@ref).
+
+The directory is in the Magneticum directory, see [`get_magneticum_dir`](@ref). To create a simulation of a box with
+other keyword arguments than the box functions use, pass it to `GadgetSimulation`.
+
+# Examples
+```julia
+julia> dir = CASTSims.box_dir(:Box4, :uhr, :dm);
+
+julia> sim = GadgetSimulation(dir; name="Box4 (uhr,dm)", auxdir="path/to/auxiliary/files");
+```
+"""
+box_dir(box::Symbol, args...) = joinpath(get_magneticum_dir(), box_params(box, args...).reldir)

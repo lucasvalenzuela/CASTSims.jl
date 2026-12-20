@@ -7,5 +7,6 @@ include("boxes.jl")
 include("getters.jl")
 
 export get_box1_versions, Box0, Box1, Box2, Box2b, Box3, Box4
+public get_magneticum_dir, get_cache_dir, box_dir, clear_boxes!
 
 end
