@@ -42,9 +42,10 @@ baryons and `:dm` for the dark-matter-only run. The available `(res, type)` are 
 The boxes are described in [Dolag et al. (2025)](https://scixplorer.org/abs/2025arXiv250401061D/abstract).
 
 The box is read from the Magneticum directory ([`CASTSims.get_magneticum_dir`](@ref)). Each box is created once and
-kept until [`CASTSims.clear_boxes!`](@ref) is called, which is needed for changes of
-the environment variables `MAGNETICUM_DIR` and `MAGNETICUM_CACHE_DIR` to apply to boxes that were already created. If the box has a directory in the cache directory
-([`CASTSims.get_cache_dir`](@ref)), that is the directory of the auxiliary files of the simulation, `auxdir`.
+kept until [`CASTSims.clear_boxes!`](@ref) is called, which is needed for changes of the environment variables
+`MAGNETICUM_DIR` and `MAGNETICUM_CACHE_DIR` to apply to boxes that were already created. If the box has a directory
+in the cache directory ([`CASTSims.get_cache_dir`](@ref)), that is the directory of the auxiliary files of the
+simulation, `auxdir`.
 
 # Examples
 ```jldoctest

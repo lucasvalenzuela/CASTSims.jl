@@ -18,9 +18,8 @@ end
     CASTSims.get_magneticum_dir()
 
 Returns the directory of the Magneticum boxes: `ENV["MAGNETICUM_DIR"]` if it is set, which has to be an existing
-directory, and otherwise the first of
-"/project/hydrosims/Magneticum/", "/HydroSims/Magneticum/", and "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/"
-that exists.
+directory, and otherwise the first of "/project/hydrosims/Magneticum/", "/HydroSims/Magneticum/", and
+"/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/" that exists.
 
 See also [`CASTSims.get_cache_dir`](@ref).
 
@@ -53,9 +52,9 @@ end
 
 Returns the cache directory of the Magneticum boxes, which holds the auxiliary files of the simulations, such as the
 Poor Man's Trees, in the same subdirectories as the boxes in the Magneticum directory. It is
-`ENV["MAGNETICUM_CACHE_DIR"]` if it is set, which has to be an existing directory, otherwise the first of "/project/ocean3/Other-Simulations/Magneticum/"
-and "/e/ocean3/Other-Simulations/Magneticum/" that exists, and otherwise `nothing`, in which case the boxes have no
-directory for auxiliary files.
+`ENV["MAGNETICUM_CACHE_DIR"]` if it is set, which has to be an existing directory, otherwise the first of
+"/project/ocean3/Other-Simulations/Magneticum/" and "/e/ocean3/Other-Simulations/Magneticum/" that exists, and
+otherwise `nothing`, in which case the boxes have no directory for auxiliary files.
 
 # Examples
 ```jldoctest
