@@ -135,9 +135,16 @@ end
 
 function box_params(box::Symbol, vals::NamedTuple)
     box === :Box1 || throw(ArgumentError("only :Box1 has versions with other parameters, not $(repr(box))"))
-    vals_strs = [Printf.format(Printf.Format("%.$(n)f"), val) for (n, val) in zip((3, 4, 3, 3), vals)]
-    vals_str = join(vals_strs, "_")
-    name = "mr_$(vals_str)$(isempty(vals.postfix) ? "" : "_$(vals.postfix)")"
+    issetequal(keys(vals), (:Ωm, :Ωb, :σ8, :h, :postfix)) || throw(
+        ArgumentError(
+            "the parameters of a version of Box1 have to be Ωm, Ωb, σ8, h, and postfix, but are " *
+            join(keys(vals), ", "),
+        ),
+    )
+    (; Ωm, Ωb, σ8, h, postfix) = vals
+    digits(n, x) = Printf.format(Printf.Format("%.$(n)f"), x)
+    name = join(("mr", digits(3, Ωm), digits(4, Ωb), digits(3, σ8), digits(3, h)), "_")
+    isempty(postfix) || (name *= "_$postfix")
     return BoxParams("Box1 (mr,paramtest)", "Box1a/$name")
 end
 

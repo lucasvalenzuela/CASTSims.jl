@@ -66,6 +66,14 @@ mkpath(joinpath(CACHEDIR, "Box2", "hr_dm"))
                 :dm,
             )
             @test_throws "only :Box1 has versions" CASTSims.box_dir(:Box2, BOX1_VALS)
+            # the parameters are read by name
+            @test CASTSims.box_dir(:Box1, (h=0.7, postfix="", σ8=0.8, Ωb=0.0478, Ωm=0.3)) ==
+                  joinpath(MAGDIR, "Box1a", BOX1_NAME)
+            @test_throws "have to be Ωm, Ωb, σ8, h, and postfix, but are Ωm, Ωb, σ8, h" CASTSims.box_dir(
+                :Box1,
+                Base.structdiff(BOX1_VALS, (; postfix="")),
+            )
+            @test_throws "but are Ωm, Ωb, σ8, h, postfix, z" CASTSims.box_dir(:Box1, (; BOX1_VALS..., z=0.0))
         end
     end
 
