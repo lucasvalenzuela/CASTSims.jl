@@ -48,58 +48,80 @@ end
 isusm() = isdir(magneticum_dirs[1])
 
 
-abstract type GadgetBoxParams end
-
-struct CosmoBoxParams <: GadgetBoxParams
+# The name of a box and its directory relative to the Magneticum directory and the cache directory.
+struct BoxParams
     name::String
-    dir::String
-    cachedir::Union{Nothing,String}
+    reldir::String
 end
 
-CosmoBoxParams(name, dir) = CosmoBoxParams(name, dir, nothing)
+const BOXES = (:Box0, :Box1, :Box2, :Box2b, :Box3, :Box4)
 
-
-
-function _get_paths(reldir)
-    joinpath(get_magneticum_dir(), reldir), joinpath(get_cache_dir(), reldir)
-end
-
-function box0_params(res, type)
-    if res === :mr
-        if type === :bao
-            return CosmoBoxParams("Box0 (mr)", _get_paths("Box0/mr_bao")...)
-        elseif type === :dm
-            return CosmoBoxParams("Box0 (mr,dm)", _get_paths("Box0/mr_dm")...)
+# The available resolutions and types of a box.
+function _box_table(box::Symbol)
+    p(name, reldir) = BoxParams(name, reldir)
+    if box === :Box0
+        return Dict(
+            (:mr, :bao) => p("Box0 (mr)", "Box0/mr_bao"),
+            (:mr, :dm) => p("Box0 (mr,dm)", "Box0/mr_dm"),
+        )
+    elseif box === :Box1
+        return Dict(
+            (:mr, :bao) => p("Box1 (mr)", "Box1a/mr_bao"),
+            (:mr, :dm) => p("Box1 (mr,dm)", "Box1a/mr_dm"),
+        )
+    elseif box === :Box2
+        return Dict(
+            (:hr, :bao) => p("Box2 (hr)", "Box2/hr_bao"),
+            (:hr, :dm) => p("Box2 (hr,dm)", "Box2/hr_dm"),
+        )
+    elseif box === :Box2b
+        return Dict(
+            (:hr, :bao) => p("Box2b (hr)", "Box2b/hr_bao"),
+            (:hr, :dm) => p("Box2b (hr,dm)", "Box2b/hr_dm"),
+        )
+    elseif box === :Box3
+        return Dict(
+            (:hr, :bao) => p("Box3 (hr)", "Box3/hr_bao"),
+            (:hr, :lisa) => p("Box3 (hr,lisa)", "Box3/hr_lisa"),
+            (:hr, :dm) => p("Box3 (hr,dm)", "Box3/hr_dm"),
+            (:uhr, :bao) => p("Box3 (uhr,lisa)", "Box3/uhr_lisa"),
+            (:uhr, :lisa) => p("Box3 (uhr,lisa)", "Box3/uhr_lisa"),
+        )
+    elseif box === :Box4
+        # the baryonic Box4 (uhr) is in uhr_test at the USM, and only the USM has Box4 (hr)
+        if isusm()
+            return Dict(
+                (:uhr, :bao) => p("Box4 (uhr)", "Box4/uhr_test"),
+                (:uhr, :dm) => p("Box4 (uhr,dm)", "Box4/uhr_dm"),
+                (:hr, :bao) => p("Box4 (hr)", "Box4/hr_kobayashi"),
+            )
         end
+        return Dict(
+            (:uhr, :bao) => p("Box4 (uhr)", "Box4/uhr_bao"),
+            (:uhr, :dm) => p("Box4 (uhr,dm)", "Box4/uhr_dm"),
+        )
     end
-
-    @warn "This box is not available!"
-    return nothing
+    throw(ArgumentError("the box has to be one of $(join(repr.(BOXES), ", ")), but is $(repr(box))"))
 end
 
-function box1_params(res, type)
-    if res === :mr
-        if type === :bao
-            return CosmoBoxParams("Box1 (mr)", _get_paths("Box1a/mr_bao")...)
-        elseif type === :dm
-            return CosmoBoxParams("Box1 (mr,dm)", _get_paths("Box1a/mr_dm")...)
-        end
-    end
-
-    @warn "This box is not available!"
-    return nothing
+function box_params(box::Symbol, res, type)
+    table = _box_table(box)
+    haskey(table, (res, type)) && return table[(res, type)]
+    available = join(("($(repr(r)), $(repr(t)))" for (r, t) in sort!(collect(keys(table)))), ", ")
+    throw(
+        ArgumentError(
+            "$box is not available for the resolution $(repr(res)) and the type $(repr(type)); the available " *
+            "(resolution, type) are $available",
+        ),
+    )
 end
 
-function box1_params(vals::NamedTuple)
-    path = joinpath(get_magneticum_dir(), "Box1a")
+function box_params(box::Symbol, vals::NamedTuple)
+    box === :Box1 || throw(ArgumentError("only :Box1 has versions with other parameters, not $(repr(box))"))
     vals_strs = [Printf.format(Printf.Format("%.$(n)f"), val) for (n, val) in zip((3, 4, 3, 3), vals)]
     vals_str = join(vals_strs, "_")
     name = "mr_$(vals_str)$(isempty(vals.postfix) ? "" : "_$(vals.postfix)")"
-
-    dir = joinpath(path, name)
-    isdir(dir) || @warn "This box is not available!"
-
-    return CosmoBoxParams("Box1 (mr,paramtest)", dir, joinpath(get_cache_dir(), "Box1a", name))
+    return BoxParams("Box1 (mr,paramtest)", "Box1a/$name")
 end
 
 """
@@ -121,68 +143,4 @@ function _get_box1_version_params(name)
     v = @views parse.(Float64, vals[2:5])
     postfix = length(vals) == 5 ? "" : vals[6]
     return (Ωm=v[1], Ωb=v[2], σ8=v[3], h=v[4], postfix)
-end
-
-function box2_params(res, type)
-    if res === :hr
-        if type === :bao
-            return CosmoBoxParams("Box2 (hr)", _get_paths("Box2/hr_bao")...)
-        elseif type === :dm
-            return CosmoBoxParams("Box2 (hr,dm)", _get_paths("Box2/hr_dm")...)
-        end
-    end
-
-    @warn "This box is not available!"
-    return nothing
-end
-
-function box2b_params(res, type)
-    if res === :hr
-        if type === :bao
-            return CosmoBoxParams("Box2b (hr)", _get_paths("Box2b/hr_bao")...)
-        elseif type === :dm
-            return CosmoBoxParams("Box2b (hr,dm)", _get_paths("Box2b/hr_dm")...)
-        end
-    end
-
-    @warn "This box is not available!"
-    return nothing
-end
-
-function box3_params(res, type)
-    if res === :hr
-        if type === :bao
-            return CosmoBoxParams("Box3 (hr)", _get_paths("Box3/hr_bao")...)
-        elseif type === :lisa
-            return CosmoBoxParams("Box3 (hr,lisa)", _get_paths("Box3/hr_lisa")...)
-        elseif type === :dm
-            return CosmoBoxParams("Box3 (hr,dm)", _get_paths("Box3/hr_dm")...)
-        end
-    elseif res === :uhr
-        if type === :bao || type === :lisa
-            return CosmoBoxParams("Box3 (uhr,lisa)", _get_paths("Box3/uhr_lisa")...)
-        elseif type === :dm
-        end
-    end
-
-    @warn "This box is not available!"
-    return nothing
-end
-
-
-function box4_params(res, type)
-    if res === :uhr
-        if type === :bao
-            return CosmoBoxParams("Box4 (uhr)", _get_paths(isusm() ? "Box4/uhr_test" : "Box4/uhr_bao")...)
-        elseif type === :dm
-            return CosmoBoxParams("Box4 (uhr,dm)", _get_paths("Box4/uhr_dm")...)
-        end
-    elseif res === :hr && isusm()
-        if type === :bao
-            return CosmoBoxParams("Box4 (hr)", _get_paths("Box4/hr_kobayashi")...)
-        end
-    end
-
-    @warn "This box is not available!"
-    return nothing
 end
