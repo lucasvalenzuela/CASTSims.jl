@@ -86,6 +86,8 @@ sim = GadgetSimulation("path/to/zoom"; name="Zoom", kind=:zoom)
   | `IsolatedBox(name, dir)` | `GadgetSimulation(dir; name, kind=:isolated)` |
 
 - An unavailable resolution or type of a box throws an `ArgumentError` instead of returning `nothing`.
+- [`CASTSims.get_cache_dir`](@ref) returns `nothing` if no cache directory exists, instead of the Magneticum
+  directory, and the boxes then have no directory for auxiliary files, `auxdir`.
 - The boxes are looked for under `/project` at the USM first, see [`CASTSims.get_magneticum_dir`](@ref).
 
 
