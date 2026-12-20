@@ -107,7 +107,7 @@ end
 
 function box1_params(vals::NamedTuple)
     path = joinpath(get_magneticum_dir(), "Box1a")
-    vals_strs = [cfmt("%.$(n)f", val) for (n, val) in zip([3, 4, 3, 3], vals)] .|> string
+    vals_strs = [Printf.format(Printf.Format("%.$(n)f"), val) for (n, val) in zip((3, 4, 3, 3), vals)]
     vals_str = join(vals_strs, "_")
     name = "mr_$(vals_str)$(isempty(vals.postfix) ? "" : "_$(vals.postfix)")"
 

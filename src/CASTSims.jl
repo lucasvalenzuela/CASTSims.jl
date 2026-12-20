@@ -1,7 +1,7 @@
 module CASTSims
 
 using CosmoReaderBase.ConfigManager
-using Format
+using Printf: Printf
 using GadgetReader
 using GZip
 using Memoize
