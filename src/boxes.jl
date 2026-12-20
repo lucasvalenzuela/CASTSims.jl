@@ -1,6 +1,9 @@
 # The Magneticum directories at the USM and the LRZ, in the order in which they are looked for.
-const usm_dirs = ["/project/hydrosims/Magneticum/", "/HydroSims/Magneticum/"]
-const magneticum_dirs = [usm_dirs; "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/"]
+const magneticum_dirs = [
+    "/project/hydrosims/Magneticum/",
+    "/HydroSims/Magneticum/",
+    "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/",
+]
 const cache_dirs =
     ["/project/ocean3/Other-Simulations/Magneticum/", "/e/ocean3/Other-Simulations/Magneticum/"]
 
@@ -62,7 +65,6 @@ function get_cache_dir()
     return get_magneticum_dir()
 end
 
-isusm() = any(isdir, usm_dirs)
 
 
 # The name of a box and its directory relative to the Magneticum directory and the cache directory.
@@ -105,18 +107,15 @@ function _box_table(box::Symbol)
             (:uhr, :lisa) => p("Box3 (uhr,lisa)", "Box3/uhr_lisa"),
         )
     elseif box === :Box4
-        # the baryonic Box4 (uhr) is in uhr_test at the USM, and only the USM has Box4 (hr)
-        if isusm()
-            return Dict(
-                (:uhr, :bao) => p("Box4 (uhr)", "Box4/uhr_test"),
-                (:uhr, :dm) => p("Box4 (uhr,dm)", "Box4/uhr_dm"),
-                (:hr, :bao) => p("Box4 (hr)", "Box4/hr_kobayashi"),
-            )
+        # The baryonic Box4 (uhr) is in uhr_test at the USM and in uhr_bao at the LRZ, and only the USM has Box4 (hr).
+        dir = joinpath(get_magneticum_dir(), "Box4")
+        uhr_bao = isdir(joinpath(dir, "uhr_test")) ? "Box4/uhr_test" : "Box4/uhr_bao"
+        table =
+            Dict((:uhr, :bao) => p("Box4 (uhr)", uhr_bao), (:uhr, :dm) => p("Box4 (uhr,dm)", "Box4/uhr_dm"))
+        if isdir(joinpath(dir, "hr_kobayashi"))
+            table[(:hr, :bao)] = p("Box4 (hr)", "Box4/hr_kobayashi")
         end
-        return Dict(
-            (:uhr, :bao) => p("Box4 (uhr)", "Box4/uhr_bao"),
-            (:uhr, :dm) => p("Box4 (uhr,dm)", "Box4/uhr_dm"),
-        )
+        return table
     end
     throw(ArgumentError("the box has to be one of $(join(repr.(BOXES), ", ")), but is $(repr(box))"))
 end

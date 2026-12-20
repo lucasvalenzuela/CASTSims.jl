@@ -14,7 +14,6 @@ let dir = realpath(mktempdir())
         "Box3/hr_bao",
         "Box3/uhr_lisa",
         "Box4/uhr_bao",
-        "Box4/uhr_test",
         "Box4/uhr_dm",
     )
         write_mock_snapshot(joinpath(dir, "Magneticum", reldir))

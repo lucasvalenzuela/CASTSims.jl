@@ -77,6 +77,20 @@ mkpath(joinpath(CACHEDIR, "Box2", "hr_dm"))
         end
     end
 
+    @testset "Box4 at the USM and the LRZ" begin
+        usmdir = realpath(mktempdir())
+        mkpath(joinpath(usmdir, "Box4", "uhr_test"))
+        mkpath(joinpath(usmdir, "Box4", "hr_kobayashi"))
+        withenv("MAGNETICUM_DIR" => usmdir) do
+            @test CASTSims.box_dir(:Box4, :uhr, :bao) == joinpath(usmdir, "Box4", "uhr_test")
+            @test CASTSims.box_dir(:Box4, :hr, :bao) == joinpath(usmdir, "Box4", "hr_kobayashi")
+        end
+        withenv("MAGNETICUM_DIR" => MAGDIR) do
+            @test CASTSims.box_dir(:Box4, :uhr, :bao) == joinpath(MAGDIR, "Box4", "uhr_bao")
+            @test_throws "Box4 is not available for the resolution :hr" CASTSims.box_dir(:Box4, :hr, :bao)
+        end
+    end
+
     @testset "get_box1_versions" begin
         withenv("MAGNETICUM_DIR" => MAGDIR) do
             versions = get_box1_versions()

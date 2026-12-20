@@ -132,7 +132,8 @@ Box3(res=:hr, type=:bao) = get_box(box_params(:Box3, res, type))
 
 Returns the Magneticum box Box4 with the resolution `res` and the type `type`, which is `:bao` for the run with
 baryons and `:dm` for the dark-matter-only run. The available `(res, type)` are `(:uhr, :bao)` and `(:uhr, :dm)`,
-and at the USM also `(:hr, :bao)`.
+and at the USM also `(:hr, :bao)`. The baryonic run `(:uhr, :bao)` is read from the directory `Box4/uhr_test` if
+that exists, as at the USM, and otherwise from `Box4/uhr_bao`.
 
 See [`Box0`](@ref) for where the boxes are read from.
 
