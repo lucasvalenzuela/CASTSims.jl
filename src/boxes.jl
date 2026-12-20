@@ -7,12 +7,19 @@ const cache_dirs =
 """
     CASTSims.get_magneticum_dir()
 
-Returns the Magneticum directory used.
+Returns the directory of the Magneticum boxes: `ENV["MAGNETICUM_DIR"]` if it is set, and otherwise the first of
+"/project/hydrosims/Magneticum/", "/HydroSims/Magneticum/", and "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/"
+that exists.
 
-Uses `ENV["MAGNETICUM_DIR"]` if set, and otherwise the first of "/project/hydrosims/Magneticum/",
-"/HydroSims/Magneticum/", and "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/" that exists.
+See also [`CASTSims.get_cache_dir`](@ref).
 
-See also [`get_cache_dir`](@ref).
+# Examples
+```jldoctest
+julia> withenv("MAGNETICUM_DIR" => "/path/to/Magneticum") do
+           CASTSims.get_magneticum_dir()
+       end
+"/path/to/Magneticum"
+```
 """
 function get_magneticum_dir()
     if haskey(ENV, "MAGNETICUM_DIR")
@@ -29,12 +36,19 @@ end
 """
     CASTSims.get_cache_dir()
 
-Returns the Magneticum cache directory used.
+Returns the cache directory of the Magneticum boxes, which holds the auxiliary files of the simulations, such as the
+Poor Man's Trees, in the same subdirectories as the boxes in the Magneticum directory. It is
+`ENV["MAGNETICUM_CACHE_DIR"]` if it is set, otherwise the first of "/project/ocean3/Other-Simulations/Magneticum/"
+and "/e/ocean3/Other-Simulations/Magneticum/" that exists, and otherwise the Magneticum directory
+([`CASTSims.get_magneticum_dir`](@ref)).
 
-Uses `ENV["MAGNETICUM_CACHE_DIR"]` if set, otherwise the first of "/project/ocean3/Other-Simulations/Magneticum/"
-and "/e/ocean3/Other-Simulations/Magneticum/" that exists, and otherwise the Magneticum directory.
-
-See also [`get_magneticum_dir`](@ref).
+# Examples
+```jldoctest
+julia> withenv("MAGNETICUM_CACHE_DIR" => "/path/to/cache") do
+           CASTSims.get_cache_dir()
+       end
+"/path/to/cache"
+```
 """
 function get_cache_dir()
     if haskey(ENV, "MAGNETICUM_CACHE_DIR")
@@ -130,10 +144,16 @@ end
 """
     get_box1_versions()
 
-Returns a vector of Box1 (mr) parameters, which can be passed to [`Box1`](@ref).
+Returns the cosmological parameters of the versions of Box1 (mr) in the Magneticum directory, which can be passed to
+[`Box1`](@ref). The parameters are `NamedTuple`s with the fields `Ωm`, `Ωb`, `σ8`, `h`, and `postfix`, the end of
+the name of the directory or `""`.
 
-The parameters are NamedTuples with the fields `Ωm`, `Ωb`, `σ8`, `h`, and as last field a
-postfix for the filename. The available parameter values can be obtained with [`get_box1_versions`](@ref).
+# Examples
+```jldoctest
+julia> get_box1_versions()
+1-element Vector{@NamedTuple{Ωm::Float64, Ωb::Float64, σ8::Float64, h::Float64, postfix::String}}:
+ (Ωm = 0.272, Ωb = 0.0456, σ8 = 0.809, h = 0.704, postfix = "")
+```
 """
 function get_box1_versions()
     path = joinpath(get_magneticum_dir(), "Box1a")
@@ -156,14 +176,18 @@ Returns the directory of the box `box`, e.g. `:Box4`, with the resolution `res` 
 version of Box1 with the parameters `vals` (see [`get_box1_versions`](@ref)). The arguments are the ones of the box
 functions, e.g. [`Box4`](@ref).
 
-The directory is in the Magneticum directory, see [`get_magneticum_dir`](@ref). To create a simulation of a box with
-other keyword arguments than the box functions use, pass it to `GadgetSimulation`.
+The directory is in the Magneticum directory ([`CASTSims.get_magneticum_dir`](@ref)). To create a simulation of a
+box with other keyword arguments than the box functions use, pass it to `GadgetSimulation`.
 
 # Examples
-```julia
-julia> dir = CASTSims.box_dir(:Box4, :uhr, :dm);
+```jldoctest
+julia> withenv("MAGNETICUM_DIR" => "/path/to/Magneticum") do
+           CASTSims.box_dir(:Box4, :uhr, :dm)
+       end
+"/path/to/Magneticum/Box4/uhr_dm"
 
-julia> sim = GadgetSimulation(dir; name="Box4 (uhr,dm)", auxdir="path/to/auxiliary/files");
+julia> GadgetSimulation(CASTSims.box_dir(:Box4, :uhr, :dm); name="Box4 (uhr,dm)", auxdir=mktempdir())
+Simulation: Box4 (uhr,dm)
 ```
 """
 box_dir(box::Symbol, args...) = joinpath(get_magneticum_dir(), box_params(box, args...).reldir)
