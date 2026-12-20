@@ -64,7 +64,7 @@ function box_params(box::Symbol, res, type)
 end
 
 function box_params(box::Symbol, vals::NamedTuple)
-    box === :Box1 || throw(ArgumentError("only :Box1 has versions with other parameters, not $(repr(box))"))
+    box === :Box1 || throw(ArgumentError("only Box1 has versions with other parameters, not $box"))
     issetequal(keys(vals), (:Ωm, :Ωb, :σ8, :h, :postfix)) || throw(
         ArgumentError(
             "the parameters of a version of Box1 have to be Ωm, Ωb, σ8, h, and postfix, but are " *
@@ -104,28 +104,6 @@ function _get_box1_version_params(name)
     postfix = length(vals) == 5 ? "" : String(vals[6])
     return (Ωm=v[1], Ωb=v[2], σ8=v[3], h=v[4], postfix)
 end
-
-"""
-    CASTSims.box_dir(box::Symbol, res::Symbol, type::Symbol)
-    CASTSims.box_dir(:Box1, vals::NamedTuple)
-
-Returns the directory of the box `box`, e.g. `:Box4`, with the resolution `res` and the type `type`, or of the
-version of Box1 with the parameters `vals` (see [`get_box1_versions`](@ref)). The arguments are the ones of the box
-functions, e.g. [`Box4`](@ref).
-
-The directory is in the Magneticum directory ([`CASTSims.get_magneticum_dir`](@ref)). To create a simulation of a
-box with other keyword arguments than the box functions use, pass it to `GadgetSimulation`.
-
-# Examples
-```jldoctest
-julia> relpath(CASTSims.box_dir(:Box4, :uhr, :dm), CASTSims.get_magneticum_dir())
-"Box4/uhr_dm"
-
-julia> GadgetSimulation(CASTSims.box_dir(:Box4, :uhr, :dm); name="Box4 (uhr,dm)", auxdir=mktempdir())
-Simulation: Box4 (uhr,dm)
-```
-"""
-box_dir(box::Symbol, args...) = joinpath(get_magneticum_dir(), box_params(box, args...).reldir)
 
 # The simulations of the boxes, by their directory.
 const _BOXES = Dict{String,GadgetSimulation}()
@@ -276,3 +254,37 @@ Simulation: Box4 (uhr,dm)
 ```
 """
 Box4(res=:uhr, type=:bao) = get_box(box_params(:Box4, res, type))
+
+const BOX_FUNCTIONS = (Box0, Box1, Box2, Box2b, Box3, Box4)
+
+# The name of the box of a box function, e.g. :Box4 for Box4.
+function _box_name(box)
+    box in BOX_FUNCTIONS || throw(
+        ArgumentError(
+            "the box has to be one of the functions $(join(BOX_FUNCTIONS, ", ")), but is $(repr(box))",
+        ),
+    )
+    return nameof(box)
+end
+
+"""
+    CASTSims.box_dir(box, res, type)
+    CASTSims.box_dir(Box1, vals::NamedTuple)
+
+Returns the directory of the box function `box`, e.g. [`Box4`](@ref), with the resolution `res` and the type `type`,
+or of the version of Box1 with the parameters `vals` (see [`get_box1_versions`](@ref)). The arguments are the ones of
+the call of the box function.
+
+The directory is in the Magneticum directory ([`CASTSims.get_magneticum_dir`](@ref)). To create a simulation of a
+box with other keyword arguments than the box functions use, pass it to `GadgetSimulation`.
+
+# Examples
+```jldoctest
+julia> relpath(CASTSims.box_dir(Box4, :uhr, :dm), CASTSims.get_magneticum_dir())
+"Box4/uhr_dm"
+
+julia> GadgetSimulation(CASTSims.box_dir(Box4, :uhr, :dm); name="Box4 (uhr,dm)", auxdir=mktempdir())
+Simulation: Box4 (uhr,dm)
+```
+"""
+box_dir(box, args...) = joinpath(get_magneticum_dir(), box_params(_box_name(box), args...).reldir)

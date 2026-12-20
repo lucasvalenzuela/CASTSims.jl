@@ -62,7 +62,7 @@ pass the directory of the box, [`CASTSims.box_dir`](@ref), to `GadgetSimulation`
 ```julia
 using GadgetReader
 
-sim = GadgetSimulation(CASTSims.box_dir(:Box4, :uhr, :dm); name="Box4 (uhr,dm)", auxdir="path/to/auxiliary/files")
+sim = GadgetSimulation(CASTSims.box_dir(Box4, :uhr, :dm); name="Box4 (uhr,dm)", auxdir="path/to/auxiliary/files")
 ```
 
 Other simulations are created with `GadgetSimulation` itself, whose keyword argument `kind` sets the defaults for

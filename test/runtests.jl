@@ -64,29 +64,32 @@ mkpath(joinpath(AUXDIR, "Box2", "hr_dm"))
 
     @testset "box_dir" begin
         withenv("MAGNETICUM_DIR" => MAGDIR) do
-            @test CASTSims.box_dir(:Box0, :mr, :dm) == joinpath(MAGDIR, "Box0", "mr_dm")
-            @test CASTSims.box_dir(:Box1, :mr, :bao) == joinpath(MAGDIR, "Box1a", "mr_bao")
-            @test CASTSims.box_dir(:Box2b, :hr, :bao) == joinpath(MAGDIR, "Box2b", "hr_bao")
-            @test CASTSims.box_dir(:Box3, :uhr, :bao) == joinpath(MAGDIR, "Box3", "uhr_lisa")
-            @test CASTSims.box_dir(:Box4, :uhr, :dm) == joinpath(MAGDIR, "Box4", "uhr_dm")
-            @test CASTSims.box_dir(:Box1, BOX1_VALS) == joinpath(MAGDIR, "Box1a", BOX1_NAME)
-            @test CASTSims.box_dir(:Box1, (; BOX1_VALS..., postfix="x")) ==
+            @test CASTSims.box_dir(Box0, :mr, :dm) == joinpath(MAGDIR, "Box0", "mr_dm")
+            @test CASTSims.box_dir(Box1, :mr, :bao) == joinpath(MAGDIR, "Box1a", "mr_bao")
+            @test CASTSims.box_dir(Box2b, :hr, :bao) == joinpath(MAGDIR, "Box2b", "hr_bao")
+            @test CASTSims.box_dir(Box3, :uhr, :bao) == joinpath(MAGDIR, "Box3", "uhr_lisa")
+            @test CASTSims.box_dir(Box4, :uhr, :dm) == joinpath(MAGDIR, "Box4", "uhr_dm")
+            @test CASTSims.box_dir(Box1, BOX1_VALS) == joinpath(MAGDIR, "Box1a", BOX1_NAME)
+            @test CASTSims.box_dir(Box1, (; BOX1_VALS..., postfix="x")) ==
                   joinpath(MAGDIR, "Box1a", BOX1_NAME * "_x")
-            @test_throws "the box has to be one of :Box0" CASTSims.box_dir(:Box5, :hr, :bao)
+            @test_throws "the box has to be one of the functions Box0" CASTSims.box_dir(:Box4, :hr, :bao)
             @test_throws "Box3 is not available for the resolution :uhr and the type :dm" CASTSims.box_dir(
-                :Box3,
+                Box3,
                 :uhr,
                 :dm,
             )
-            @test_throws "only :Box1 has versions" CASTSims.box_dir(:Box2, BOX1_VALS)
+            @test_throws "only Box1 has versions with other parameters, not Box2" CASTSims.box_dir(
+                Box2,
+                BOX1_VALS,
+            )
             # the parameters are read by name
-            @test CASTSims.box_dir(:Box1, (h=0.7, postfix="", σ8=0.8, Ωb=0.0478, Ωm=0.3)) ==
+            @test CASTSims.box_dir(Box1, (h=0.7, postfix="", σ8=0.8, Ωb=0.0478, Ωm=0.3)) ==
                   joinpath(MAGDIR, "Box1a", BOX1_NAME)
             @test_throws "have to be Ωm, Ωb, σ8, h, and postfix, but are Ωm, Ωb, σ8, h" CASTSims.box_dir(
-                :Box1,
+                Box1,
                 Base.structdiff(BOX1_VALS, (; postfix="")),
             )
-            @test_throws "but are Ωm, Ωb, σ8, h, postfix, z" CASTSims.box_dir(:Box1, (; BOX1_VALS..., z=0.0))
+            @test_throws "but are Ωm, Ωb, σ8, h, postfix, z" CASTSims.box_dir(Box1, (; BOX1_VALS..., z=0.0))
         end
     end
 
@@ -95,12 +98,12 @@ mkpath(joinpath(AUXDIR, "Box2", "hr_dm"))
         mkpath(joinpath(usmdir, "Box4", "uhr_test"))
         mkpath(joinpath(usmdir, "Box4", "hr_kobayashi"))
         withenv("MAGNETICUM_DIR" => usmdir) do
-            @test CASTSims.box_dir(:Box4, :uhr, :bao) == joinpath(usmdir, "Box4", "uhr_test")
-            @test CASTSims.box_dir(:Box4, :hr, :bao) == joinpath(usmdir, "Box4", "hr_kobayashi")
+            @test CASTSims.box_dir(Box4, :uhr, :bao) == joinpath(usmdir, "Box4", "uhr_test")
+            @test CASTSims.box_dir(Box4, :hr, :bao) == joinpath(usmdir, "Box4", "hr_kobayashi")
         end
         withenv("MAGNETICUM_DIR" => MAGDIR) do
-            @test CASTSims.box_dir(:Box4, :uhr, :bao) == joinpath(MAGDIR, "Box4", "uhr_bao")
-            @test_throws "Box4 is not available for the resolution :hr" CASTSims.box_dir(:Box4, :hr, :bao)
+            @test CASTSims.box_dir(Box4, :uhr, :bao) == joinpath(MAGDIR, "Box4", "uhr_bao")
+            @test_throws "Box4 is not available for the resolution :hr" CASTSims.box_dir(Box4, :hr, :bao)
         end
     end
 
@@ -109,7 +112,7 @@ mkpath(joinpath(AUXDIR, "Box2", "hr_dm"))
             versions = get_box1_versions()
             @test versions == [(Ωm=0.272, Ωb=0.0456, σ8=0.809, h=0.704, postfix="x"), BOX1_VALS]
             @test eltype(versions) == typeof(BOX1_VALS)
-            @test CASTSims.box_dir(:Box1, versions[1]) ==
+            @test CASTSims.box_dir(Box1, versions[1]) ==
                   joinpath(MAGDIR, "Box1a", "mr_0.272_0.0456_0.809_0.704_x")
         end
     end
