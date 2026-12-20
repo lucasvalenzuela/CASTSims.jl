@@ -33,7 +33,10 @@ function get_magneticum_dir()
         isdir(dir) && return dir
     end
 
-    error("No Magneticum directory found! You can set it as the environment variable MAGNETICUM_DIR.")
+    return error(
+        "none of the Magneticum directories $(join(magneticum_dirs, ", ")) exists; set the environment variable " *
+        "MAGNETICUM_DIR to the directory of the Magneticum boxes",
+    )
 end
 
 """
