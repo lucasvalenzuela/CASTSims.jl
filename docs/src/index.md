@@ -7,7 +7,8 @@ CurrentModule = CASTSims
 [CASTSims.jl](https://github.com/lucasvalenzuela/CASTSims.jl) returns the simulations of the CAST group, the boxes
 of the [Magneticum Pathfinder](http://www.magneticum.org/) simulations, as simulations of
 [GadgetReader.jl](https://lucasvalenzuela.github.io/GadgetReader.jl/stable/). It knows where the boxes and their
-auxiliary files are stored on the servers of the group, and which resolutions and runs each box has.
+auxiliary files are stored on the servers of the group, and which resolutions and runs each box has. The boxes are
+described in [Dolag et al. (2025), Encyclopedia Magneticum](https://scixplorer.org/abs/2025arXiv250401061D/abstract).
 
 
 ## Installation

@@ -38,6 +38,7 @@ end
 
 Returns the Magneticum box Box0 with the resolution `res` and the type `type`, which is `:bao` for the run with
 baryons and `:dm` for the dark-matter-only run. The available `(res, type)` are `(:mr, :bao)` and `(:mr, :dm)`.
+The boxes are described in [Dolag et al. (2025)](https://scixplorer.org/abs/2025arXiv250401061D/abstract).
 
 The box is read from the Magneticum directory ([`CASTSims.get_magneticum_dir`](@ref)). Each box is created once and
 kept until [`CASTSims.clear_boxes!`](@ref) is called. If the box has a directory in the cache directory
