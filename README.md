@@ -28,7 +28,7 @@ Each Magneticum box has a function that takes the resolution and the type of run
 for dark matter only, and returns a `GadgetSimulation` of
 [GadgetReader.jl](https://github.com/lucasvalenzuela/GadgetReader.jl):
 ```julia
-using CASTSims
+using CASTSims, GadgetReader
 
 box = Box4()              # Box4 (uhr) with baryons
 box_dm = Box4(:uhr, :dm)  # the dark-matter-only run

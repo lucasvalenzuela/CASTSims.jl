@@ -33,7 +33,7 @@ Pkg.add("CASTSims")
 Each Magneticum box has a function that takes the resolution and the type of run, `:bao` with baryons or `:dm`
 for dark matter only:
 ```jldoctest
-julia> using CASTSims
+julia> using CASTSims, GadgetReader
 
 julia> Box4()
 Simulation: Box4 (uhr)
@@ -60,8 +60,6 @@ boxes that were already created are created again with the new directories.
 To create the simulation of a box with other keyword arguments, e.g., another directory for its auxiliary files,
 pass the directory of the box, [`CASTSims.box_dir`](@ref), to `GadgetSimulation`:
 ```julia
-using GadgetReader
-
 sim = GadgetSimulation(CASTSims.box_dir(Box4, :uhr, :dm); name="Box4 (uhr,dm)", auxdir="path/to/auxiliary/files")
 ```
 
