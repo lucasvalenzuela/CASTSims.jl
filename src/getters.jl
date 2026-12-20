@@ -3,12 +3,13 @@ const _BOXES = Dict{String,GadgetSimulation}()
 const _BOXES_LOCK = ReentrantLock()
 
 # Returns the simulation of the box, which is created once per directory and kept until `clear_boxes!` is called. Its
-# auxiliary directory is the cache directory of the box if that exists.
+# auxiliary directory is the directory of the box in the cache directory if that exists.
 function get_box(box::BoxParams)
     dir = joinpath(get_magneticum_dir(), box.reldir)
     return @lock _BOXES_LOCK get!(_BOXES, dir) do
-        auxdir = joinpath(get_cache_dir(), box.reldir)
-        GadgetSimulation(dir; name=box.name, auxdir=isdir(auxdir) ? auxdir : nothing)
+        cachedir = get_cache_dir()
+        auxdir = isnothing(cachedir) ? nothing : joinpath(cachedir, box.reldir)
+        GadgetSimulation(dir; name=box.name, auxdir=(!isnothing(auxdir) && isdir(auxdir) ? auxdir : nothing))
     end
 end
 

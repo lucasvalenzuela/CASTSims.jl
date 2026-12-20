@@ -42,8 +42,8 @@ end
 Returns the cache directory of the Magneticum boxes, which holds the auxiliary files of the simulations, such as the
 Poor Man's Trees, in the same subdirectories as the boxes in the Magneticum directory. It is
 `ENV["MAGNETICUM_CACHE_DIR"]` if it is set, otherwise the first of "/project/ocean3/Other-Simulations/Magneticum/"
-and "/e/ocean3/Other-Simulations/Magneticum/" that exists, and otherwise the Magneticum directory
-([`CASTSims.get_magneticum_dir`](@ref)).
+and "/e/ocean3/Other-Simulations/Magneticum/" that exists, and otherwise `nothing`, in which case the boxes have no
+directory for auxiliary files.
 
 # Examples
 ```jldoctest
@@ -62,7 +62,7 @@ function get_cache_dir()
         isdir(dir) && return dir
     end
 
-    return get_magneticum_dir()
+    return nothing
 end
 
 

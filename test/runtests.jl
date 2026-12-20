@@ -39,7 +39,10 @@ mkpath(joinpath(CACHEDIR, "Box2", "hr_dm"))
         end
         if !any(isdir, CASTSims.cache_dirs)
             withenv("MAGNETICUM_DIR" => MAGDIR, "MAGNETICUM_CACHE_DIR" => nothing) do
-                @test CASTSims.get_cache_dir() == MAGDIR
+                @test isnothing(CASTSims.get_cache_dir())
+                CASTSims.clear_boxes!()
+                @test isnothing(get_config(Box2(:hr, :dm)).auxdir)
+                CASTSims.clear_boxes!()
             end
         end
         if !any(isdir, CASTSims.magneticum_dirs)
