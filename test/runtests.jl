@@ -73,6 +73,7 @@ mkpath(joinpath(CACHEDIR, "Box2", "hr_dm"))
         withenv("MAGNETICUM_DIR" => MAGDIR) do
             versions = get_box1_versions()
             @test versions == [(Ωm=0.272, Ωb=0.0456, σ8=0.809, h=0.704, postfix="x"), BOX1_VALS]
+            @test eltype(versions) == typeof(BOX1_VALS)
             @test CASTSims.box_dir(:Box1, versions[1]) ==
                   joinpath(MAGDIR, "Box1a", "mr_0.272_0.0456_0.809_0.704_x")
         end

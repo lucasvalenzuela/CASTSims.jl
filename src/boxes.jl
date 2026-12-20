@@ -144,7 +144,7 @@ end
 function _get_box1_version_params(name)
     vals = split(name, "_")
     v = @views parse.(Float64, vals[2:5])
-    postfix = length(vals) == 5 ? "" : vals[6]
+    postfix = length(vals) == 5 ? "" : String(vals[6])
     return (Ωm=v[1], Ωb=v[2], σ8=v[3], h=v[4], postfix)
 end
 
