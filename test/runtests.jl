@@ -93,6 +93,16 @@ mkpath(joinpath(AUXDIR, "Box2", "hr_dm"))
         end
     end
 
+    @testset "box_runs" begin
+        withenv("MAGNETICUM_DIR" => MAGDIR) do
+            @test CASTSims.box_runs(Box0) == [(:mr, :bao), (:mr, :dm)]
+            @test CASTSims.box_runs(Box3) ==
+                  [(:hr, :bao), (:hr, :dm), (:hr, :lisa), (:uhr, :bao), (:uhr, :lisa)]
+            @test CASTSims.box_runs(Box4) == [(:uhr, :bao), (:uhr, :dm)]
+            @test_throws "the box has to be one of the functions" CASTSims.box_runs(println)
+        end
+    end
+
     @testset "Box4 at the USM and the LRZ" begin
         usmdir = realpath(mktempdir())
         mkpath(joinpath(usmdir, "Box4", "uhr_test"))

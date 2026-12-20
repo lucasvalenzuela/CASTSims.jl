@@ -43,8 +43,8 @@ Simulation: Box4 (uhr,dm)
 ```
 The returned `GadgetSimulation` is read with the functions of GadgetReader, see its
 [guide](https://lucasvalenzuela.github.io/GadgetReader.jl/stable/guide/). Each box is created once and returned
-again by later calls, until [`CASTSims.clear_boxes!`](@ref) is called. An unknown combination of resolution and type
-throws an error that lists the available ones.
+again by later calls, until [`CASTSims.clear_boxes!`](@ref) is called. [`CASTSims.box_runs`](@ref) returns the
+combinations of resolution and type that a box has, and other combinations throw an error.
 
 The boxes are looked for in the Magneticum directory of the server, and their auxiliary files, such as the Poor Man's
 Trees, in the auxiliary directory. Set the environment variables `MAGNETICUM_DIR` and `MAGNETICUM_AUX_DIR` to use
@@ -107,6 +107,7 @@ Box2b
 Box3
 Box4
 get_box1_versions
+CASTSims.box_runs
 CASTSims.clear_boxes!
 ```
 

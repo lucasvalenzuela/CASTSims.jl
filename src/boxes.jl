@@ -145,7 +145,7 @@ end
     Box0(res=:mr, type=:bao) -> GadgetSimulation
 
 Returns the Magneticum box Box0 with the resolution `res` and the type `type`, which is `:bao` for the run with
-baryons and `:dm` for the dark-matter-only run. The available `(res, type)` are `(:mr, :bao)` and `(:mr, :dm)`.
+baryons and `:dm` for the dark-matter-only run. [`CASTSims.box_runs`](@ref) returns the available `(res, type)`.
 The boxes are described in [Dolag et al. (2025)](https://scixplorer.org/abs/2025arXiv250401061D/abstract).
 
 The box is read from the Magneticum directory ([`CASTSims.get_magneticum_dir`](@ref)). Each box is created once and
@@ -167,7 +167,7 @@ Box0(res=:mr, type=:bao) = get_box(box_params(:Box0, res, type))
     Box1(vals::NamedTuple) -> GadgetSimulation
 
 Returns the Magneticum box Box1 with the resolution `res` and the type `type`, which is `:bao` for the run with
-baryons and `:dm` for the dark-matter-only run. The available `(res, type)` are `(:mr, :bao)` and `(:mr, :dm)`.
+baryons and `:dm` for the dark-matter-only run. [`CASTSims.box_runs`](@ref) returns the available `(res, type)`.
 
 The second method returns the version of Box1 (mr) with the cosmological parameters `vals`, with the fields `Ωm`,
 `Ωb`, `σ8`, `h`, and `postfix`, as returned by [`get_box1_versions`](@ref).
@@ -190,7 +190,7 @@ Box1(vals::NamedTuple) = get_box(box_params(:Box1, vals))
     Box2(res=:hr, type=:bao) -> GadgetSimulation
 
 Returns the Magneticum box Box2 with the resolution `res` and the type `type`, which is `:bao` for the run with
-baryons and `:dm` for the dark-matter-only run. The available `(res, type)` are `(:hr, :bao)` and `(:hr, :dm)`.
+baryons and `:dm` for the dark-matter-only run. [`CASTSims.box_runs`](@ref) returns the available `(res, type)`.
 
 See [`Box0`](@ref) for where the boxes are read from.
 
@@ -206,7 +206,7 @@ Box2(res=:hr, type=:bao) = get_box(box_params(:Box2, res, type))
     Box2b(res=:hr, type=:bao) -> GadgetSimulation
 
 Returns the Magneticum box Box2b with the resolution `res` and the type `type`, which is `:bao` for the run with
-baryons and `:dm` for the dark-matter-only run. The available `(res, type)` are `(:hr, :bao)` and `(:hr, :dm)`.
+baryons and `:dm` for the dark-matter-only run. [`CASTSims.box_runs`](@ref) returns the available `(res, type)`.
 
 See [`Box0`](@ref) for where the boxes are read from.
 
@@ -224,8 +224,8 @@ Box2b(res=:hr, type=:bao) = get_box(box_params(:Box2b, res, type))
 Returns the Magneticum box Box3 with the resolution `res` and the type `type`, which is `:bao` for the run with
 baryons, `:lisa` for the runs with the model of black hole accretion and AGN feedback of
 [Steinborn et al. (2015)](https://scixplorer.org/abs/2015MNRAS.448.1504S/abstract), and `:dm` for the
-dark-matter-only run. The available `(res, type)` are `(:hr, :bao)`, `(:hr, :lisa)`, `(:hr, :dm)`, and
-`(:uhr, :lisa)`, which is also returned for `(:uhr, :bao)`.
+dark-matter-only run. [`CASTSims.box_runs`](@ref) returns the available `(res, type)`. The ultra-high resolution has
+only the `:lisa` run, which is also returned for `(:uhr, :bao)`.
 
 See [`Box0`](@ref) for where the boxes are read from.
 
@@ -241,8 +241,8 @@ Box3(res=:hr, type=:bao) = get_box(box_params(:Box3, res, type))
     Box4(res=:uhr, type=:bao) -> GadgetSimulation
 
 Returns the Magneticum box Box4 with the resolution `res` and the type `type`, which is `:bao` for the run with
-baryons and `:dm` for the dark-matter-only run. The available `(res, type)` are `(:uhr, :bao)` and `(:uhr, :dm)`,
-and at the USM also `(:hr, :bao)`. The baryonic run `(:uhr, :bao)` is read from the directory `Box4/uhr_test` if
+baryons and `:dm` for the dark-matter-only run. [`CASTSims.box_runs`](@ref) returns the available `(res, type)`.
+Only the USM has the run `(:hr, :bao)`. The baryonic run `(:uhr, :bao)` is read from the directory `Box4/uhr_test` if
 that exists, as at the USM, and otherwise from `Box4/uhr_bao`.
 
 See [`Box0`](@ref) for where the boxes are read from.
@@ -266,6 +266,24 @@ function _box_name(box)
     )
     return nameof(box)
 end
+
+"""
+    CASTSims.box_runs(box) -> Vector{Tuple{Symbol,Symbol}}
+
+Returns the resolutions and types `(res, type)` that are available for the box function `box`, e.g. [`Box3`](@ref).
+
+# Examples
+```jldoctest
+julia> CASTSims.box_runs(Box3)
+5-element Vector{Tuple{Symbol, Symbol}}:
+ (:hr, :bao)
+ (:hr, :dm)
+ (:hr, :lisa)
+ (:uhr, :bao)
+ (:uhr, :lisa)
+```
+"""
+box_runs(box) = sort!(collect(keys(_box_table(_box_name(box)))))
 
 """
     CASTSims.box_dir(box, res, type)
