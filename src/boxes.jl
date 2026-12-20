@@ -1,4 +1,4 @@
-# The name of a box and its directory relative to the Magneticum directory and the cache directory.
+# The name of a box and its directory relative to the Magneticum directory and the auxiliary directory.
 struct BoxParams
     name::String
     reldir::String
@@ -132,12 +132,12 @@ const _BOXES = Dict{String,GadgetSimulation}()
 const _BOXES_LOCK = ReentrantLock()
 
 # Returns the simulation of the box, which is created once per directory and kept until `clear_boxes!` is called. Its
-# auxiliary directory is the directory of the box in the cache directory if that exists.
+# auxdir is the subdirectory of the box in the auxiliary directory if that exists.
 function get_box(box::BoxParams)
     dir = joinpath(get_magneticum_dir(), box.reldir)
     return @lock _BOXES_LOCK get!(_BOXES, dir) do
-        cachedir = get_cache_dir()
-        auxdir = isnothing(cachedir) ? nothing : joinpath(cachedir, box.reldir)
+        auxroot = get_aux_dir()
+        auxdir = isnothing(auxroot) ? nothing : joinpath(auxroot, box.reldir)
         GadgetSimulation(dir; name=box.name, auxdir=(!isnothing(auxdir) && isdir(auxdir) ? auxdir : nothing))
     end
 end
@@ -172,9 +172,9 @@ The boxes are described in [Dolag et al. (2025)](https://scixplorer.org/abs/2025
 
 The box is read from the Magneticum directory ([`CASTSims.get_magneticum_dir`](@ref)). Each box is created once and
 kept until [`CASTSims.clear_boxes!`](@ref) is called, which is needed for changes of the environment variables
-`MAGNETICUM_DIR` and `MAGNETICUM_CACHE_DIR` to apply to boxes that were already created. If the box has a directory
-in the cache directory ([`CASTSims.get_cache_dir`](@ref)), that is the directory of the auxiliary files of the
-simulation, `auxdir`.
+`MAGNETICUM_DIR` and `MAGNETICUM_AUX_DIR` to apply to boxes that were already created. If the box has a
+subdirectory in the auxiliary directory ([`CASTSims.get_aux_dir`](@ref)), that is the `auxdir` of the simulation,
+which holds its auxiliary files.
 
 # Examples
 ```jldoctest

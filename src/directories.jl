@@ -4,8 +4,7 @@ const magneticum_dirs = [
     "/HydroSims/Magneticum/",
     "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/",
 ]
-const cache_dirs =
-    ["/project/ocean3/Other-Simulations/Magneticum/", "/e/ocean3/Other-Simulations/Magneticum/"]
+const aux_dirs = ["/project/ocean3/Other-Simulations/Magneticum/", "/e/ocean3/Other-Simulations/Magneticum/"]
 
 # The directory in the environment variable `var`, which has to exist.
 function _env_dir(var)
@@ -21,7 +20,7 @@ Returns the directory of the Magneticum boxes: `ENV["MAGNETICUM_DIR"]` if it is 
 directory, and otherwise the first of "/project/hydrosims/Magneticum/", "/HydroSims/Magneticum/", and
 "/dss/dssfs02/pr62go/pr62go-dss-0001/Magneticum/" that exists.
 
-See also [`CASTSims.get_cache_dir`](@ref).
+See also [`CASTSims.get_aux_dir`](@ref).
 
 # Examples
 ```jldoctest
@@ -48,24 +47,24 @@ function get_magneticum_dir()
 end
 
 """
-    CASTSims.get_cache_dir()
+    CASTSims.get_aux_dir()
 
-Returns the cache directory of the Magneticum boxes, which holds the auxiliary files of the simulations, such as the
-Poor Man's Trees, in the same subdirectories as the boxes in the Magneticum directory. It is
-`ENV["MAGNETICUM_CACHE_DIR"]` if it is set, which has to be an existing directory, otherwise the first of
+Returns the auxiliary directory of the Magneticum boxes, which holds the auxiliary files of the simulations, such as
+the Poor Man's Trees, in the same subdirectories as the boxes in the Magneticum directory. It is
+`ENV["MAGNETICUM_AUX_DIR"]` if it is set, which has to be an existing directory, otherwise the first of
 "/project/ocean3/Other-Simulations/Magneticum/" and "/e/ocean3/Other-Simulations/Magneticum/" that exists, and
 otherwise `nothing`, in which case the boxes have no directory for auxiliary files.
 
 # Examples
 ```jldoctest
-julia> CASTSims.get_cache_dir() == ENV["MAGNETICUM_CACHE_DIR"]
+julia> CASTSims.get_aux_dir() == ENV["MAGNETICUM_AUX_DIR"]
 true
 ```
 """
-function get_cache_dir()
-    haskey(ENV, "MAGNETICUM_CACHE_DIR") && return _env_dir("MAGNETICUM_CACHE_DIR")
+function get_aux_dir()
+    haskey(ENV, "MAGNETICUM_AUX_DIR") && return _env_dir("MAGNETICUM_AUX_DIR")
 
-    for dir in cache_dirs
+    for dir in aux_dirs
         isdir(dir) && return dir
     end
 

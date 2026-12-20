@@ -2,7 +2,7 @@
 using Documenter: DocMeta
 using CASTSims
 
-# The doctests read the boxes from mock data in a temporary Magneticum directory and cache directory.
+# The doctests read the boxes from mock data in a temporary Magneticum directory and auxiliary directory.
 include(joinpath(@__DIR__, "..", "test", "mockdata.jl"))
 let dir = realpath(mktempdir())
     for reldir in (
@@ -19,7 +19,7 @@ let dir = realpath(mktempdir())
         write_mock_snapshot(joinpath(dir, "Magneticum", reldir))
     end
     ENV["MAGNETICUM_DIR"] = joinpath(dir, "Magneticum")
-    ENV["MAGNETICUM_CACHE_DIR"] = mkpath(joinpath(dir, "cache"))
+    ENV["MAGNETICUM_AUX_DIR"] = mkpath(joinpath(dir, "aux"))
 end
 
 DocMeta.setdocmeta!(

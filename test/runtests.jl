@@ -11,7 +11,7 @@ get_config(sim) = GadgetReader.CosmoReaderBase.get_config(sim)
 
 const ROOT = realpath(mktempdir())
 const MAGDIR = mkpath(joinpath(ROOT, "Magneticum"))
-const CACHEDIR = mkpath(joinpath(ROOT, "cache"))
+const AUXDIR = mkpath(joinpath(ROOT, "aux"))
 const BOX1_NAME = "mr_0.300_0.0478_0.800_0.700"
 const BOX1_VALS = (Ωm=0.3, Ωb=0.0478, σ8=0.8, h=0.7, postfix="")
 
@@ -20,7 +20,7 @@ write_mock_snapshot(joinpath(MAGDIR, "Box1a", BOX1_NAME))
 write_mock_snapshot(joinpath(MAGDIR, "Box1a", "mr_0.272_0.0456_0.809_0.704_x"))
 # a directory that is not a version of Box1 with other parameters
 mkpath(joinpath(MAGDIR, "Box1a", "hr_bao"))
-mkpath(joinpath(CACHEDIR, "Box2", "hr_dm"))
+mkpath(joinpath(AUXDIR, "Box2", "hr_dm"))
 
 @testset "CASTSims.jl" begin
     @testset "Code quality" begin
@@ -32,24 +32,24 @@ mkpath(joinpath(CACHEDIR, "Box2", "hr_dm"))
         end
     end
 
-    @testset "get_magneticum_dir and get_cache_dir" begin
-        withenv("MAGNETICUM_DIR" => MAGDIR, "MAGNETICUM_CACHE_DIR" => CACHEDIR) do
+    @testset "get_magneticum_dir and get_aux_dir" begin
+        withenv("MAGNETICUM_DIR" => MAGDIR, "MAGNETICUM_AUX_DIR" => AUXDIR) do
             @test CASTSims.get_magneticum_dir() == MAGDIR
-            @test CASTSims.get_cache_dir() == CACHEDIR
+            @test CASTSims.get_aux_dir() == AUXDIR
         end
         missingdir = joinpath(ROOT, "missing")
         withenv("MAGNETICUM_DIR" => missingdir) do
             @test_throws "MAGNETICUM_DIR is $(repr(missingdir)), which is not a directory" CASTSims.get_magneticum_dir()
             @test_throws "MAGNETICUM_DIR" get_box1_versions()
         end
-        withenv("MAGNETICUM_DIR" => MAGDIR, "MAGNETICUM_CACHE_DIR" => missingdir) do
+        withenv("MAGNETICUM_DIR" => MAGDIR, "MAGNETICUM_AUX_DIR" => missingdir) do
             CASTSims.clear_boxes!()
-            @test_throws "MAGNETICUM_CACHE_DIR is $(repr(missingdir)), which is not a directory" CASTSims.get_cache_dir()
-            @test_throws "MAGNETICUM_CACHE_DIR" Box2(:hr, :dm)
+            @test_throws "MAGNETICUM_AUX_DIR is $(repr(missingdir)), which is not a directory" CASTSims.get_aux_dir()
+            @test_throws "MAGNETICUM_AUX_DIR" Box2(:hr, :dm)
         end
-        if !any(isdir, CASTSims.cache_dirs)
-            withenv("MAGNETICUM_DIR" => MAGDIR, "MAGNETICUM_CACHE_DIR" => nothing) do
-                @test isnothing(CASTSims.get_cache_dir())
+        if !any(isdir, CASTSims.aux_dirs)
+            withenv("MAGNETICUM_DIR" => MAGDIR, "MAGNETICUM_AUX_DIR" => nothing) do
+                @test isnothing(CASTSims.get_aux_dir())
                 CASTSims.clear_boxes!()
                 @test isnothing(get_config(Box2(:hr, :dm)).auxdir)
                 CASTSims.clear_boxes!()
@@ -115,7 +115,7 @@ mkpath(joinpath(CACHEDIR, "Box2", "hr_dm"))
     end
 
     @testset "Box functions" begin
-        withenv("MAGNETICUM_DIR" => MAGDIR, "MAGNETICUM_CACHE_DIR" => CACHEDIR) do
+        withenv("MAGNETICUM_DIR" => MAGDIR, "MAGNETICUM_AUX_DIR" => AUXDIR) do
             CASTSims.clear_boxes!()
             sim = Box2(:hr, :dm)
             @test sim isa GadgetSimulation
@@ -123,10 +123,10 @@ mkpath(joinpath(CACHEDIR, "Box2", "hr_dm"))
             config = get_config(sim)
             @test config.name == "Box2 (hr,dm)"
             @test config.isperiodic && config.is_cosmological && !config.centered
-            @test config.auxdir == joinpath(CACHEDIR, "Box2", "hr_dm")
+            @test config.auxdir == joinpath(AUXDIR, "Box2", "hr_dm")
             @test Box2(:hr, :dm) === sim
 
-            # a box without a cache directory has no auxdir
+            # a box without a subdirectory in the auxiliary directory has no auxdir
             sim1 = Box1(BOX1_VALS)
             @test get_config(sim1).name == "Box1 (mr,paramtest)"
             @test isnothing(get_config(sim1).auxdir)

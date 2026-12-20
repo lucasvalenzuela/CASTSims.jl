@@ -33,5 +33,5 @@ using CASTSims
 box = Box4()              # Box4 (uhr) with baryons
 box_dm = Box4(:uhr, :dm)  # the dark-matter-only run
 ```
-The environment variables `MAGNETICUM_DIR` and `MAGNETICUM_CACHE_DIR` set the directories of the boxes and of their
+The environment variables `MAGNETICUM_DIR` and `MAGNETICUM_AUX_DIR` set the directories of the boxes and of their
 auxiliary files. See the [documentation](https://lucasvalenzuela.github.io/CASTSims.jl/stable/) for more.

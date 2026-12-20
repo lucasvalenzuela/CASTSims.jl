@@ -47,13 +47,13 @@ again by later calls, until [`CASTSims.clear_boxes!`](@ref) is called. An unknow
 throws an error that lists the available ones.
 
 The boxes are looked for in the Magneticum directory of the server, and their auxiliary files, such as the Poor Man's
-Trees, in the cache directory. Set the environment variables `MAGNETICUM_DIR` and `MAGNETICUM_CACHE_DIR` to use
+Trees, in the auxiliary directory. Set the environment variables `MAGNETICUM_DIR` and `MAGNETICUM_AUX_DIR` to use
 other directories, e.g., in `~/.julia/config/startup.jl`:
 ```julia
 ENV["MAGNETICUM_DIR"] = "/path/to/Magneticum"
-ENV["MAGNETICUM_CACHE_DIR"] = "/path/to/cache"
+ENV["MAGNETICUM_AUX_DIR"] = "/path/to/auxiliary/files"
 ```
-See [`CASTSims.get_magneticum_dir`](@ref) and [`CASTSims.get_cache_dir`](@ref) for the directories that are looked
+See [`CASTSims.get_magneticum_dir`](@ref) and [`CASTSims.get_aux_dir`](@ref) for the directories that are looked
 for otherwise. Call [`CASTSims.clear_boxes!`](@ref) after changing the variables in a session, so that
 boxes that were already created are created again with the new directories.
 
@@ -87,8 +87,11 @@ sim = GadgetSimulation("path/to/zoom"; name="Zoom", kind=:zoom)
   | `IsolatedBox(name, dir)` | `GadgetSimulation(dir; name, kind=:isolated)` |
 
 - An unavailable resolution or type of a box throws an `ArgumentError` instead of returning `nothing`.
-- [`CASTSims.get_cache_dir`](@ref) returns `nothing` if no cache directory exists, instead of the Magneticum
-  directory, and the boxes then have no directory for auxiliary files, `auxdir`.
+- The cache directory is called the auxiliary directory, as the keyword argument `auxdir` of GadgetReader: the
+  environment variable `MAGNETICUM_CACHE_DIR` is `MAGNETICUM_AUX_DIR`, and `get_cache_dir` is
+  [`CASTSims.get_aux_dir`](@ref).
+- [`CASTSims.get_aux_dir`](@ref) returns `nothing` if no auxiliary directory exists, instead of the Magneticum
+  directory, and the boxes then have no `auxdir`.
 - The boxes are looked for under `/project` at the USM first, see [`CASTSims.get_magneticum_dir`](@ref).
 
 
@@ -111,6 +114,6 @@ CASTSims.clear_boxes!
 
 ```@docs
 CASTSims.get_magneticum_dir
-CASTSims.get_cache_dir
+CASTSims.get_aux_dir
 CASTSims.box_dir
 ```
