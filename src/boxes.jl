@@ -272,7 +272,8 @@ end
 """
     CASTSims.box_runs(box) -> Vector{Tuple{Symbol,Symbol}}
 
-Returns the resolutions and types `(res, type)` that are available for the box function `box`, e.g. [`Box3`](@ref).
+Returns the resolutions and types `(res, type)` that are available for the box function `box`, e.g. [`Box3`](@ref). The
+versions of Box1 with other cosmological parameters are returned by [`get_box1_versions`](@ref).
 
 # Examples
 ```jldoctest
