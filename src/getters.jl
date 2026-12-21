@@ -55,7 +55,12 @@ end
     return config
 end
 
-@memoize function get_config(box::IsolatedBoxParams; centered_around_zero=true, format=GadgetFormat2(), kwargs...)
+@memoize function get_config(
+    box::IsolatedBoxParams;
+    centered_around_zero=true,
+    format=GadgetFormat2(),
+    kwargs...,
+)
     config = GadgetReaderConfig(
         box.name,
         false,
@@ -74,7 +79,17 @@ end
     # correct age property for isolated simulations
     pconfig = config.particle_config
     delete!(pconfig, "AGE")
-    CosmoReaderBase.ConfigManager.add_property!(pconfig, "AGE", P.simtime, :t_form, :GFM_StellarFormationTime, :StellarFormationTime, :BH_FormationTime, :FormationTime, :AGE)
+    CosmoReaderBase.ConfigManager.add_property!(
+        pconfig,
+        "AGE",
+        P.simtime,
+        :t_form,
+        :GFM_StellarFormationTime,
+        :StellarFormationTime,
+        :BH_FormationTime,
+        :FormationTime,
+        :AGE,
+    )
     add_metals!(config.particle_config, box.dir)
 
     return config
@@ -139,7 +154,8 @@ The simulation object is created with the following default properties:
 - `subdirprefix="groups_"`: prefix for SubFind directories
 - `subprefix="sub_"`: prefix for SubFind files
 """
-@memoize CosmoBox(name, dir; cachedir=nothing, kwargs...) = get_box(CosmoBoxParams(name, dir, cachedir); kwargs...)
+@memoize CosmoBox(name, dir; cachedir=nothing, kwargs...) =
+    get_box(CosmoBoxParams(name, dir, cachedir); kwargs...)
 CosmoBox(dir; kwargs...) = CosmoBox("Generic Cosmo Box", dir; kwargs...)
 
 """
@@ -161,7 +177,8 @@ three directions.
 - `centered_around_zero=true`: whether the coordinates are centered around the origin `[0, 0, 0]`. If `false`,
   it is assumed that the origin is the lower leftmost corner of the box (as for non-zoom simulations)
 """
-@memoize ZoomBox(name, dir; cachedir=nothing, kwargs...) = get_box(ZoomBoxParams(name, dir, cachedir); kwargs...)
+@memoize ZoomBox(name, dir; cachedir=nothing, kwargs...) =
+    get_box(ZoomBoxParams(name, dir, cachedir); kwargs...)
 ZoomBox(dir; kwargs...) = ZoomBox("Generic Zoom Box", dir; kwargs...)
 
 """
@@ -182,7 +199,8 @@ The properties are the same as for [`CosmoBox`](@ref), except that `isperiodic=f
 - `centered_around_zero=true`: whether the coordinates are centered around the origin `[0, 0, 0]`. If `false`,
   it is assumed that the origin is the lower leftmost corner of the box (as for non-isolated simulations)
 """
-@memoize IsolatedBox(name, dir; cachedir=nothing, kwargs...) = get_box(IsolatedBoxParams(name, dir, cachedir); kwargs...)
+@memoize IsolatedBox(name, dir; cachedir=nothing, kwargs...) =
+    get_box(IsolatedBoxParams(name, dir, cachedir); kwargs...)
 IsolatedBox(dir; kwargs...) = IsolatedBox("Generic Isolated Box", dir; kwargs...)
 
 """
