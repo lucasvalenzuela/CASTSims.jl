@@ -6,7 +6,8 @@ end
 
 # The available resolutions and types of a box.
 function _box_table(box::Symbol)
-    p(name, reldir) = BoxParams(name, reldir)
+    # the directories are given with '/' and joined with the separator of the system
+    p(name, reldir) = BoxParams(name, joinpath(split(reldir, '/')...))
     if box === :Box0
         return Dict(
             (:mr, :bao) => p("Box0 (mr)", "Box0/mr_bao"),
@@ -77,7 +78,7 @@ function box_params(box::Symbol, vals::NamedTuple)
     fixed(n, x) = Printf.format(Printf.Format("%.$(n)f"), x)
     name = join(("mr", fixed(3, Ωm), fixed(4, Ωb), fixed(3, σ8), fixed(3, h)), "_")
     isempty(postfix) || (name *= "_$postfix")
-    return BoxParams("Box1 (mr,paramtest)", "Box1a/$name")
+    return BoxParams("Box1 (mr,paramtest)", joinpath("Box1a", name))
 end
 
 """
