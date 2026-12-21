@@ -22,20 +22,16 @@ The package requires Julia 1.12 or newer and can then be installed with:
 Pkg.add("CASTSims")
 ```
 
-## Quick Start
+## Usage
 
-To set up any of the Magneticum boxes, simply call one of the `Box` functions:
-
+Each Magneticum box has a function that takes the resolution and the type of run, `:bao` with baryons or `:dm`
+for dark matter only, and returns a `GadgetSimulation` of
+[GadgetReader.jl](https://github.com/lucasvalenzuela/GadgetReader.jl):
 ```julia
-box = Box4()                # by default uhr and baryonic
-box_dm = Box4(:uhr, :dm)    # load the corresponding DM-only box
+using CASTSims, GadgetReader
+
+box = Box4()              # Box4 (uhr) with baryons
+box_dm = Box4(:uhr, :dm)  # the dark-matter-only run
 ```
-
-To load your own simulations, simply pass the directory and optionally a name for the simulation:
-
-```julia
-box = CosmoBox("/dir/to/simulation")
-box = CosmoBox("My Great Box", "/dir/to/simulation")
-
-zoom_box = ZoomBox("My Great Zoom Box", "/dir/to/zoom/simulation")  # zoom simulations have shifted Peano-Hilbert keys
-```
+The environment variables `MAGNETICUM_DIR` and `MAGNETICUM_AUX_DIR` set the directories of the boxes and of their
+auxiliary files. See the [documentation](https://lucasvalenzuela.github.io/CASTSims.jl/stable/) for more.
