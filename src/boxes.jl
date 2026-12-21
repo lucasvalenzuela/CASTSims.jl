@@ -49,7 +49,11 @@ function _box_table(box::Symbol)
     return error("no table for the box $box")
 end
 
-function box_params(box::Symbol, res, type)
+# The default resolutions of the boxes, which have to match the default arguments of the box functions. The default
+# type is :bao.
+const DEFAULT_RES = (Box0=:mr, Box1=:mr, Box2=:hr, Box2b=:hr, Box3=:hr, Box4=:uhr)
+
+function box_params(box::Symbol, res=DEFAULT_RES[box], type=:bao)
     table = _box_table(box)
     haskey(table, (res, type)) && return table[(res, type)]
     available = join(("($(repr(r)), $(repr(t)))" for (r, t) in sort!(collect(keys(table)))), ", ")
@@ -284,12 +288,12 @@ julia> CASTSims.box_runs(Box3)
 box_runs(box) = sort!(collect(keys(_box_table(_box_name(box)))))
 
 """
-    CASTSims.box_dir(box, res, type)
+    CASTSims.box_dir(box[, res[, type]])
     CASTSims.box_dir(Box1, vals::NamedTuple)
 
 Returns the directory of the box function `box`, e.g. [`Box4`](@ref), with the resolution `res` and the type `type`,
-or of the version of Box1 with the parameters `vals` (see [`get_box1_versions`](@ref)). The arguments are the ones of
-the call of the box function.
+or of the version of Box1 with the parameters `vals` (see [`get_box1_versions`](@ref)). The arguments and their
+defaults are the ones of the box function.
 
 The directory is in the Magneticum directory ([`CASTSims.get_magneticum_dir`](@ref)). To create a simulation of a
 box with other keyword arguments than the box functions use, pass it to `GadgetSimulation`.

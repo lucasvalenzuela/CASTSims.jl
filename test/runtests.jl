@@ -69,6 +69,8 @@ mkpath(joinpath(AUXDIR, "Box2", "hr_dm"))
             @test CASTSims.box_dir(Box2b, :hr, :bao) == joinpath(MAGDIR, "Box2b", "hr_bao")
             @test CASTSims.box_dir(Box3, :uhr, :bao) == joinpath(MAGDIR, "Box3", "uhr_lisa")
             @test CASTSims.box_dir(Box4, :uhr, :dm) == joinpath(MAGDIR, "Box4", "uhr_dm")
+            @test CASTSims.box_dir(Box3, :uhr) == joinpath(MAGDIR, "Box3", "uhr_lisa")
+            @test CASTSims.box_dir(Box2) == joinpath(MAGDIR, "Box2", "hr_bao")
             @test CASTSims.box_dir(Box1, BOX1_VALS) == joinpath(MAGDIR, "Box1a", BOX1_NAME)
             @test CASTSims.box_dir(Box1, (; BOX1_VALS..., postfix="x")) ==
                   joinpath(MAGDIR, "Box1a", BOX1_NAME * "_x")
@@ -149,9 +151,10 @@ mkpath(joinpath(AUXDIR, "Box2", "hr_dm"))
             @test Box2(:hr, :dm) !== sim
 
             @test_throws "Box2 is not available" Box2(:mr, :dm)
-            # the default resolutions and types are available, but the mock data has no directories for them
+            # the default resolutions and types are available and are those of box_dir, but the mock data has no
+            # directories for them
             for box in (Box0, Box1, Box2, Box2b, Box3, Box4)
-                @test_throws "does not exist" box()
+                @test_throws "$(CASTSims.box_dir(box)), does not exist" box()
             end
         end
         CASTSims.clear_boxes!()
