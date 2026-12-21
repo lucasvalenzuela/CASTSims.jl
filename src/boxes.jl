@@ -4,8 +4,6 @@ struct BoxParams
     reldir::String
 end
 
-const BOXES = (:Box0, :Box1, :Box2, :Box2b, :Box3, :Box4)
-
 # The available resolutions and types of a box.
 function _box_table(box::Symbol)
     p(name, reldir) = BoxParams(name, reldir)
@@ -48,7 +46,7 @@ function _box_table(box::Symbol)
         end
         return table
     end
-    throw(ArgumentError("the box has to be one of $(join(repr.(BOXES), ", ")), but is $(repr(box))"))
+    return error("no table for the box $box")
 end
 
 function box_params(box::Symbol, res, type)
