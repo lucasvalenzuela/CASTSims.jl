@@ -1,7 +1,7 @@
 name = "CASTSims"
 uuid = "e20c3b9b-3261-4137-b639-6371d8a53a45"
 authors = ["Lucas Valenzuela"]
-version = "0.1.16"
+version = "0.2.0"
 
 [deps]
 GadgetReader = "4205221d-1450-4d3d-a9ef-d63f09db1551"
